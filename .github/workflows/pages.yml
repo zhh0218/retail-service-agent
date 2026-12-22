@@ -33,7 +33,7 @@ jobs:
       - name: Start packaged service and wait for a healthy API
         run: |
           docker compose up --build --detach
-          curl -fsS --retry 25 --retry-connrefused --retry-delay 2 http://127.0.0.1:8011/health
+          curl -fsS --retry 25 --retry-all-errors --retry-delay 2 http://127.0.0.1:8011/health
           curl -fsS http://127.0.0.1:8011/ | grep -i '<title>'
       - if: failure()
         run: docker compose logs --tail=80
