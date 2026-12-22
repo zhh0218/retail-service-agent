@@ -30,7 +30,8 @@ jobs:
       - name: Headless browser regression using the local offline API
         run: |
           npm install --prefix .data/ui --no-save --ignore-scripts playwright-core@1.58.2
-          .data/ui/node_modules/.bin/playwright-core install --with-deps chromium
+          export BROWSER_EXE="$(command -v google-chrome)"
+          test -x "$BROWSER_EXE"
           python -m eval.web
           NODE_PATH=$PWD/.data/ui/node_modules node eval/static_web.cjs
   container:
