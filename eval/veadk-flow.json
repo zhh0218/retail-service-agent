@@ -1,0 +1,191 @@
+{
+  "model": "local-qwen",
+  "trace": [
+    {
+      "text": "咖啡机找8 bar，没有就看9、7，用礼品卡",
+      "actual_cents": 4205,
+      "expected_cents": 4205,
+      "event": {
+        "request_id": "7e5ffc9ef6a0429a86d29826a1be41e5",
+        "at": "2026-12-22T15:30:34.755+00:00",
+        "operation": "message",
+        "outcome": "ok",
+        "version": 1,
+        "writes": 0,
+        "retry": false,
+        "elapsed_ms": 3670.22,
+        "engine": "veadk",
+        "model_ms": 3668.73,
+        "model_calls": 2,
+        "prompt_tokens": 1577,
+        "completion_tokens": 37,
+        "tool_calls": 1
+      }
+    },
+    {
+      "text": "还想把笔记本换成最便宜的i7或以上",
+      "actual_cents": 4255,
+      "expected_cents": 4255,
+      "event": {
+        "request_id": "1f8909d4ab0b41b2b79e4a6925983ae6",
+        "at": "2026-12-22T15:30:35.019+00:00",
+        "operation": "message",
+        "outcome": "ok",
+        "version": 2,
+        "writes": 0,
+        "retry": false,
+        "elapsed_ms": 251.37,
+        "engine": "veadk",
+        "model_ms": 250.47,
+        "model_calls": 2,
+        "prompt_tokens": 1598,
+        "completion_tokens": 24,
+        "tool_calls": 1
+      }
+    },
+    {
+      "text": "电脑先不换了",
+      "actual_cents": 4205,
+      "expected_cents": 4205,
+      "event": {
+        "request_id": "7b58a564b5b94a3cb4d0247dc178cf35",
+        "at": "2026-12-22T15:30:35.268+00:00",
+        "operation": "message",
+        "outcome": "ok",
+        "version": 3,
+        "writes": 0,
+        "retry": false,
+        "elapsed_ms": 237.69,
+        "engine": "veadk",
+        "model_ms": 236.91,
+        "model_calls": 2,
+        "prompt_tokens": 1594,
+        "completion_tokens": 24,
+        "tool_calls": 1
+      }
+    }
+  ],
+  "receipt": {
+    "request_id": "542c8cd0b5d6408189cd8810355fe1d0",
+    "at": "2026-12-22T15:30:35.281+00:00",
+    "version": 3,
+    "order_id": "#W5838674",
+    "lines": [
+      {
+        "name": "咖啡机",
+        "product_id": "4354588079",
+        "old_item_id": "7441167885",
+        "new_item_id": "3815173328",
+        "old_options": {
+          "pressure": "15 bar",
+          "capacity": "1.5L",
+          "type": "capsule"
+        },
+        "new_options": {
+          "pressure": "9 bar",
+          "capacity": "1.5L",
+          "type": "capsule"
+        },
+        "old_cents": 286637,
+        "new_cents": 290842,
+        "delta_cents": 4205,
+        "reason": "容量和类型不变，8 bar 无匹配，按偏好选 9 bar。"
+      }
+    ],
+    "total_cents": 4205,
+    "payment_method_id": "gift_card_9368765",
+    "payment_label": "礼品卡",
+    "status": "exchange requested"
+  },
+  "events": [
+    {
+      "request_id": "78ef039684a84d1484418742e129f0a4",
+      "at": "2026-12-22T15:30:31.074+00:00",
+      "operation": "verify",
+      "outcome": "ok",
+      "version": 0,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.49
+    },
+    {
+      "request_id": "7e5ffc9ef6a0429a86d29826a1be41e5",
+      "at": "2026-12-22T15:30:34.755+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 3670.22,
+      "engine": "veadk",
+      "model_ms": 3668.73,
+      "model_calls": 2,
+      "prompt_tokens": 1577,
+      "completion_tokens": 37,
+      "tool_calls": 1
+    },
+    {
+      "request_id": "1f8909d4ab0b41b2b79e4a6925983ae6",
+      "at": "2026-12-22T15:30:35.019+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 2,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 251.37,
+      "engine": "veadk",
+      "model_ms": 250.47,
+      "model_calls": 2,
+      "prompt_tokens": 1598,
+      "completion_tokens": 24,
+      "tool_calls": 1
+    },
+    {
+      "request_id": "7b58a564b5b94a3cb4d0247dc178cf35",
+      "at": "2026-12-22T15:30:35.268+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 3,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 237.69,
+      "engine": "veadk",
+      "model_ms": 236.91,
+      "model_calls": 2,
+      "prompt_tokens": 1594,
+      "completion_tokens": 24,
+      "tool_calls": 1
+    },
+    {
+      "request_id": "542c8cd0b5d6408189cd8810355fe1d0",
+      "at": "2026-12-22T15:30:35.281+00:00",
+      "operation": "confirm",
+      "outcome": "applied",
+      "version": 3,
+      "writes": 1,
+      "retry": false,
+      "elapsed_ms": 1.17
+    },
+    {
+      "request_id": "509212ed6d96446d9bdda9492744007b",
+      "at": "2026-12-22T15:30:35.294+00:00",
+      "operation": "confirm",
+      "outcome": "replay",
+      "version": 3,
+      "writes": 0,
+      "retry": true,
+      "elapsed_ms": 1.58
+    }
+  ],
+  "cost": {
+    "successful_applications": 1,
+    "replayed_confirmations": 1,
+    "model_turns": 3,
+    "model_turn_errors": 0,
+    "reported_prompt_tokens": 4769,
+    "reported_completion_tokens": 85,
+    "usage_complete": true,
+    "model_api_cost": "0.0",
+    "cost_per_application": "0.0"
+  }
+}

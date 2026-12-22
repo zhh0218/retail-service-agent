@@ -1,0 +1,9 @@
+veadk-python==1.0.10
+google-adk==2.2.0
+litellm==1.83.14
+agentkit-sdk-python==0.8.1
+volcengine-python-sdk==5.0.64
+urllib3<2
+fastapi>=0.120,<1
+uvicorn>=0.38,<1
+httpx>=0.28,<1

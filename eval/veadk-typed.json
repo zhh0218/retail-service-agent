@@ -1,0 +1,144 @@
+{
+  "model": "local-qwen",
+  "veadk": "1.0.10",
+  "litellm": "1.83.14",
+  "rows": [
+    {
+      "request_id": "de5b1eade7234f0eb4f878ec0ba76706",
+      "text": "笔记本换最便宜的i7或更高",
+      "preferences": {},
+      "expected": {
+        "min_cpu": 7
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": 7,
+          "payment": null,
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1430,
+          "completion_tokens": 21
+        }
+      },
+      "elapsed_ms": 5859.11,
+      "passed": true
+    },
+    {
+      "request_id": "3d86364519c34567b2e783e7c20170cb",
+      "text": "咖啡机找8 bar，没有就看9、7，用礼品卡",
+      "preferences": {},
+      "expected": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "payment": "gift_card"
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": [
+            8,
+            9,
+            7
+          ],
+          "min_cpu": null,
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1457,
+          "completion_tokens": 37
+        }
+      },
+      "elapsed_ms": 324.53,
+      "passed": true
+    },
+    {
+      "request_id": "7e8e243fb9a94a8ebcf5d505cd0eb2fe",
+      "text": "电脑先不换了",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "expected": {
+        "remove_laptop": true
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": null,
+          "payment": null,
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": true,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1474,
+          "completion_tokens": 21
+        }
+      },
+      "elapsed_ms": 194.36,
+      "passed": true
+    },
+    {
+      "request_id": "c5f9b152e2684411bed42a81a0118a45",
+      "text": "我先不换咖啡机，电脑照旧换便宜的i7",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7
+      },
+      "expected": {
+        "remove_coffee": true,
+        "min_cpu": 7
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": null,
+          "payment": null,
+          "action": "explain",
+          "remove_coffee": true,
+          "remove_laptop": false,
+          "focus": "laptop"
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1499,
+          "completion_tokens": 37
+        }
+      },
+      "elapsed_ms": 4773.32,
+      "passed": false
+    }
+  ]
+}

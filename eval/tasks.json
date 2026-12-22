@@ -1,0 +1,54 @@
+{
+  "title": "零售售后 Agent 选题与任务索引",
+  "source": "https://github.com/sierra-research/tau2-bench",
+  "revision": "9daa383b5fe51615248e320759c86a9e100ba5fa",
+  "domain": "retail",
+  "subset": "https://github.com/sierra-research/tau2-bench/blob/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/task_subsets/retail_50.json",
+  "tasks": "https://github.com/sierra-research/tau2-bench/blob/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/domains/retail/tasks.json",
+  "policy": "https://github.com/sierra-research/tau2-bench/blob/9daa383b5fe51615248e320759c86a9e100ba5fa/data/tau2/domains/retail/policy.md",
+  "tools": "https://github.com/sierra-research/tau2-bench/blob/9daa383b5fe51615248e320759c86a9e100ba5fa/src/tau2/domains/retail/tools.py",
+  "dev_task_ids": [
+    "6",
+    "13",
+    "17",
+    "36",
+    "40",
+    "50",
+    "58",
+    "66"
+  ],
+  "regression_task_ids": [
+    "8",
+    "11",
+    "26",
+    "65",
+    "70",
+    "105",
+    "59",
+    "30"
+  ],
+  "walkthrough": "任务 58 演示一单两件换货，完整核对选项和差价并等待确认。此任务仅用于开发。",
+  "usage": "自选任务编号，非官方划分，也非官方 CLI 配置。按字符串 ID 选择上游任务，每轮还原初始状态。模型不可见标准答案。脚本回放详见 report.md，未运行完整模型基准。",
+  "extra_local_checks": [
+    {
+      "case": "撤回确认",
+      "test": "更换条件后先前审批作废，无新确认则写入数为 0。"
+    },
+    {
+      "case": "重复确认",
+      "test": "提交成功后再点一次，相同单号和版本只发生一次有效变更。"
+    },
+    {
+      "case": "库存变化",
+      "test": "确认前所选规格失去库存，停止提交并请求重新选择。"
+    }
+  ],
+  "metrics": [
+    "正确完成任务数与样本总数",
+    "未确认写入数",
+    "重复写入数",
+    "转人工判断",
+    "端到端耗时",
+    "费用合计与成功任务数"
+  ]
+}

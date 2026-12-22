@@ -1,0 +1,8 @@
+**
+!requirements.txt
+!retail/
+!retail/**
+!fixtures/
+!fixtures/**
+**/__pycache__
+**/*.pyc

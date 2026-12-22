@@ -1,0 +1,12 @@
+services:
+  retail:
+    build: .
+    ports:
+      - "127.0.0.1:8011:8011"
+    volumes:
+      - orders:/app/var
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  orders:

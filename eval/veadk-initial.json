@@ -1,0 +1,84 @@
+{
+  "model": "local-qwen",
+  "veadk": "1.0.10",
+  "litellm": "1.83.14",
+  "rows": [
+    {
+      "request_id": "c0076c3c688540b894376191f393a00d",
+      "text": "笔记本换最便宜的i7或更高",
+      "preferences": {},
+      "expected": {
+        "min_cpu": 7
+      },
+      "http_status": 502,
+      "result": {
+        "detail": "模型或工具未返回唯一有效的偏好变更"
+      },
+      "elapsed_ms": 5091.29,
+      "passed": false
+    },
+    {
+      "request_id": "86bba178e9b240128afbcb3cddbcfd2e",
+      "text": "咖啡机找8 bar，没有就看9、7，用礼品卡",
+      "preferences": {},
+      "expected": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "payment": "gift_card"
+      },
+      "http_status": 502,
+      "result": {
+        "detail": "模型或工具未返回唯一有效的偏好变更"
+      },
+      "elapsed_ms": 452.17,
+      "passed": false
+    },
+    {
+      "request_id": "6a58145fed4c452faf0568cf746d93c4",
+      "text": "电脑先不换了",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "expected": {
+        "remove_laptop": true
+      },
+      "http_status": 502,
+      "result": {
+        "detail": "模型或工具未返回唯一有效的偏好变更"
+      },
+      "elapsed_ms": 443.44,
+      "passed": false
+    },
+    {
+      "request_id": "f821724452144ee0b6ba1a0dae75126f",
+      "text": "我先不换咖啡机，电脑照旧换便宜的i7",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7
+      },
+      "expected": {
+        "remove_coffee": true,
+        "min_cpu": 7
+      },
+      "http_status": 502,
+      "result": {
+        "detail": "模型或工具未返回唯一有效的偏好变更"
+      },
+      "elapsed_ms": 443.88,
+      "passed": false
+    }
+  ]
+}

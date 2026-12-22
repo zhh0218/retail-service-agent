@@ -1,0 +1,20 @@
+# Local data and isolated environments
+.data/
+.venv*/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.log
+
+.ruff_cache/
+.coverage
+*.sqlite*
+*.db
+*.db-*
+var/
+build/
+dist/
+*.egg-info/

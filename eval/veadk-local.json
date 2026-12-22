@@ -1,0 +1,232 @@
+{
+  "model": "local-qwen",
+  "veadk": "1.0.10",
+  "litellm": "1.83.14",
+  "rows": [
+    {
+      "request_id": "ed71c30f76474dacaa1be49d0b005030",
+      "text": "笔记本换最便宜的i7或更高",
+      "preferences": {},
+      "expected": {
+        "min_cpu": 7
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": 7,
+          "payment": null,
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1550,
+          "completion_tokens": 24
+        }
+      },
+      "elapsed_ms": 3987.01,
+      "passed": true
+    },
+    {
+      "request_id": "dc9cfa2a016e46c2ab9fbda10f1b82a0",
+      "text": "咖啡机找8 bar，没有就看9、7，用礼品卡",
+      "preferences": {},
+      "expected": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "payment": "gift_card"
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": [
+            8,
+            9,
+            7
+          ],
+          "min_cpu": null,
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1577,
+          "completion_tokens": 37
+        }
+      },
+      "elapsed_ms": 319.69,
+      "passed": true
+    },
+    {
+      "request_id": "fa5d76fcf58a40db8b5c2aefb58476d3",
+      "text": "电脑先不换了",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "expected": {
+        "remove_laptop": true
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": null,
+          "payment": null,
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": true,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1594,
+          "completion_tokens": 24
+        }
+      },
+      "elapsed_ms": 229.67,
+      "passed": true
+    },
+    {
+      "request_id": "aaba8eb8f0304f7a955624210427c825",
+      "text": "我先不换咖啡机，电脑照旧换便宜的i7",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7
+      },
+      "expected": {
+        "remove_coffee": true,
+        "min_cpu": 7
+      },
+      "http_status": 502,
+      "result": {
+        "detail": "模型或工具未返回唯一有效的偏好变更"
+      },
+      "elapsed_ms": 354.66,
+      "passed": false
+    },
+    {
+      "request_id": "5fa81484658f432ca3d2a23e965aa17f",
+      "text": "还想把笔记本换成最便宜的i7或以上",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "payment": "gift_card"
+      },
+      "expected": {
+        "min_cpu": 7
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": 7,
+          "payment": null,
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1598,
+          "completion_tokens": 24
+        }
+      },
+      "elapsed_ms": 254.2,
+      "passed": true
+    },
+    {
+      "request_id": "0c95ccf3909f4cdca6959ba8a68c6f11",
+      "text": "把电脑从清单中去掉，其他都留着",
+      "preferences": {
+        "pressures": [
+          8,
+          9,
+          7
+        ],
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "expected": {
+        "remove_laptop": true
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": null,
+          "payment": null,
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": true,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1608,
+          "completion_tokens": 24
+        }
+      },
+      "elapsed_ms": 327.26,
+      "passed": true
+    },
+    {
+      "request_id": "4084e0cb737f4a3cb07f751712a2a63e",
+      "text": "付款改刷信用卡吧",
+      "preferences": {
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "expected": {
+        "payment": "credit_card"
+      },
+      "http_status": 200,
+      "result": {
+        "edit": {
+          "pressures": null,
+          "min_cpu": null,
+          "payment": "credit_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false,
+          "focus": null
+        },
+        "usage": {
+          "model_calls": 2,
+          "tool_calls": 1,
+          "prompt_tokens": 1578,
+          "completion_tokens": 21
+        }
+      },
+      "elapsed_ms": 291.43,
+      "passed": true
+    }
+  ]
+}

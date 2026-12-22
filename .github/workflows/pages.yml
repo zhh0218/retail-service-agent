@@ -1,0 +1,67 @@
+name: Publish interactive demo
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest
+      - run: python eval/acceptance_http.py
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Start packaged service and wait for a healthy API
+        run: |
+          docker compose up --build --detach
+          curl -fsS --retry 25 --retry-connrefused --retry-delay 2 http://127.0.0.1:8011/health
+          curl -fsS http://127.0.0.1:8011/ | grep -i '<title>'
+      - if: failure()
+        run: docker compose logs --tail=80
+      - if: always()
+        run: docker compose down
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Validate standalone assets
+        run: |
+          test -s showcase/index.html
+          test -s showcase/demo.mp4
+          node --check showcase/app.js
+          node --check showcase/catalog.js
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: showcase
+      - id: release
+        uses: actions/deploy-pages@v4

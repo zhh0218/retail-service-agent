@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f8" />
+    <title>回环售后 · 一单多件换货</title>
+    <link rel="icon" href="/static/mark.svg" />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.8 8" />
+      </symbol>
+      <symbol id="icon-pulse" viewBox="0 0 24 24"><path d="M2 12h5l3.3-9 4 18 3-9H22" /></symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10" /></symbol>
+      <symbol id="icon-edit" viewBox="0 0 24 24">
+        <path d="m4 16 13-13 4 4L8 20l-5 1zM14 6l4 4" />
+      </symbol>
+      <symbol id="icon-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+      <symbol id="icon-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></symbol>
+      <symbol id="icon-send" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7M12 4v16" /></symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6" />
+      </symbol>
+      <symbol id="icon-box" viewBox="0 0 24 24">
+        <path d="M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4l9 5" />
+      </symbol>
+      <symbol id="icon-chat" viewBox="0 0 24 24">
+        <path
+          d="M4 17a8 8 0 0 1-2-5c0-5 4-9 10-9s10 4 10 9-4 9-10 9a12 12 0 0 1-5-1l-5 1zM8 10h8M8 14h4"
+        />
+      </symbol>
+      <symbol id="icon-card" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="3" />
+        <path d="M2 10h20M6 15h4" />
+      </symbol>
+    </svg>
+    <header>
+      <nav>
+        <div class="brand"><img width="34" height="34" src="/static/mark.svg" alt="" />回环售后</div>
+        <span class="nav-label">换货工作台</span>
+        <div class="grow"></div>
+        <span class="mode" id="mode">正在连接</span>
+        <button id="trace" class="bare" data-action="trace">
+          <svg><use href="#icon-pulse" /></svg>操作记录
+        </button>
+        <button id="reset" class="outline" data-action="reset">
+          <svg><use href="#icon-refresh" /></svg>重置演示
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>一单多件换货</h1>
+          <p id="subtitle">先核验顾客身份，再收集本次换货需求。</p>
+        </div>
+        <ol id="steps" aria-label="办理进度"></ol>
+      </div>
+      <section id="start" hidden class="panel start">
+        <div class="scene">
+          <div class="scene-caption">模拟订单 <span>·</span> 两件商品，合并办理</div>
+          <h2>先选好，再一起换。</h2>
+          <p>咖啡机想换个压力，笔记本也想升级。<br />确认前可以随时修改，订单只提交一次。</p>
+          <div class="illustration">
+            <div class="orbit"></div>
+            <img src="/static/laptop.svg" alt="笔记本电脑" /><img
+              src="/static/coffee.svg"
+              alt="咖啡机"
+            />
+          </div>
+        </div>
+        <form id="verify" class="login">
+          <div class="tag">
+            <svg><use href="#icon-shield" /></svg>身份核验
+          </div>
+          <h2>开始模拟会话</h2>
+          <p>已填入公开测试数据，可直接核验。请勿输入真实信息。</p>
+          <div class="pair">
+            <label
+              >名<input name="first_name" value="Ivan" required maxlength="80" autocomplete="off"
+            /></label>
+            <label
+              >姓<input name="last_name" value="Hernandez" required maxlength="80" autocomplete="off"
+            /></label>
+          </div>
+          <label
+            >邮政编码<input
+              name="zip"
+              value="92133"
+              required
+              inputmode="numeric"
+              pattern="[0-9]{5}"
+              autocomplete="off"
+          /></label>
+          <button class="primary" type="submit">
+            核验并查单 <svg><use href="#icon-next" /></svg>
+          </button>
+          <div class="form-message" role="alert"></div>
+        </form>
+      </section>
+      <div class="workspace" hidden>
+        <section class="panel conversation" aria-label="售后对话">
+          <div class="bar">
+            <h2>
+              <svg><use href="#icon-chat" /></svg>售后对话
+            </h2>
+            <span class="tag"
+              ><svg><use href="#icon-shield" /></svg>已核验</span
+            >
+          </div>
+          <div class="thread" id="thread" role="log" aria-live="polite"></div>
+          <div class="entry">
+            <div id="suggestions"></div>
+            <form id="send">
+              <textarea
+                aria-label="输入换货需求"
+                placeholder="说说您想换哪一件，或者修改已有要求…"
+                rows="2"
+                maxlength="500"
+                required
+              ></textarea>
+              <button type="submit" aria-label="发送消息">
+                <svg><use href="#icon-send" /></svg>
+              </button>
+            </form>
+          </div>
+        </section>
+        <section class="panel summary" aria-label="换货清单">
+          <div class="bar">
+            <h2>
+              <svg><use href="#icon-box" /></svg>换货清单 <span class="version"></span>
+            </h2>
+            <button class="link" data-action="order">查看原单</button>
+          </div>
+          <div id="plan"></div>
+          <div id="checkout"></div>
+        </section>
+      </div>
+      <footer hidden>
+        <div id="status"></div>
+        <div id="tools"></div>
+      </footer>
+      <div id="problem" role="alert" hidden></div>
+    </main>
+    <dialog aria-labelledby="dialog-title">
+      <div class="bar">
+        <h2 id="dialog-title"></h2>
+        <button aria-label="关闭" data-action="close" class="bare">
+          <svg><use href="#icon-cross" /></svg>
+        </button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div class="notice" role="status" hidden></div>
+  </body>
+</html>
