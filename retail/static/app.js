@@ -38,6 +38,13 @@ const labels = {
   confirm: "提交确认",
   simulate: "模拟变化",
   reset: "重置场景",
+  interpret: "开始解析",
+  resolve: "撤回待核对条件",
+  plan_start: "创建查询计划",
+  plan_claim: "领取步骤",
+  plan_step: "模型决策",
+  plan_stop: "暂停查询",
+  plan_resume: "恢复查询",
 };
 const outcomes = {
   ok: "完成",
@@ -53,7 +60,10 @@ const outcomes = {
 let state,
   busy = false,
   timer,
-  pendingVersion;
+  pendingVersion,
+  withdrawal,
+  capabilities,
+  driving = false;
 const path = () => "/api/sessions/" + state.session_id;
 
 function notify(text) {
@@ -110,6 +120,7 @@ async function post(action, body = {}) {
 }
 
 function render(next) {
+  if (state?.session_id === next.session_id && next.revision < state.revision) return;
   state = next;
   const { verified, preview, receipt, order, preferences: p, writes, unavailable, low_balance } = state;
   sessionStorage.setItem("retail-session", state.session_id);
@@ -125,7 +136,15 @@ function render(next) {
   $("#trace").disabled = $("#reset").disabled = !verified;
   $("#start").hidden = verified;
   $(".workspace").hidden = $("footer").hidden = !verified;
-  if (!verified) return;
+  $("#workbench").hidden = !verified;
+  $("#reset").hidden = state.scope === "shared" || capabilities.pilot;
+  if (!verified) {
+    $("#subtitle").textContent = "先核验顾客身份，再收集本次换货需求。";
+    return;
+  }
+  $("#session-kind").textContent = state.scope === "shared" ? "共享订单" : "隔离沙盘";
+  $("#strategy").disabled = !!receipt;
+  renderCheckpoint();
   $("#subtitle").textContent =
     `${state.customer.first_name} ${state.customer.last_name}　·　订单 ${order.order_id}　·　共 ${order.items.length} 件商品`;
   const thread = $("#thread");
@@ -141,7 +160,9 @@ function render(next) {
   const shortcuts = [];
   if (receipt) {
     shortcuts.push(
-      btn("reset", icon("refresh") + "再演示一次", "outline"),
+      state.scope === "shared"
+        ? btn("switch", "新建会话", "outline")
+        : btn("reset", icon("refresh") + "再演示一次", "outline"),
       btn("replay", "重复提交测试", "outline"),
     );
   } else {
@@ -155,13 +176,16 @@ function render(next) {
     if (preview?.issues.length || state.handoff) shortcuts.push(btn("handoff", "转人工", "chip"));
     if (p.min_cpu && p.pressures && !low_balance) shortcuts.push(btn("edit", "修改条件", "chip"));
   }
-  $("#suggestions").innerHTML = shortcuts.join("");
+  $("#suggestions").innerHTML = state.blocks.length
+    ? btn("withdraw", "查看待核对条件", "chip") + btn("handoff", "转人工", "chip")
+    : shortcuts.join("");
   renderPlan(receipt || preview, !!receipt);
   $("#status").innerHTML = `<span class="dot">${receipt ? "已申请换货" : "已签收"}</span>
     <span>订单写入 <b>${writes}</b> 次</span>${state.handoff ? '<span class="badge">待人工协助</span>' : ""}`;
-  $("#tools").innerHTML = receipt
-    ? btn("trace", "查看操作记录 " + icon("next"))
-    : `
+  $("#tools").innerHTML =
+    receipt || capabilities.pilot
+      ? btn("trace", "查看操作记录 " + icon("next"))
+      : `
      <span>模拟变化</span>
      ${btn("stockout", "商品缺货", "outline", !preview?.lines.length)}
      ${btn("low_balance", "余额不足", "outline", low_balance)}
@@ -204,6 +228,19 @@ function renderPlan(plan, done) {
   if (done) details += '<div class="success">申请已受理 · 本次只登记换货申请，不扣款。</div>';
   if (!done && (state.low_balance || state.unavailable.length))
     details += `<div class="warning">演示条件已改变 · ${[state.low_balance ? "礼品卡余额为零" : "", state.unavailable.length ? "部分规格缺货" : ""].filter(Boolean).join("，")}。确认时会再次核对。</div>`;
+  if (state.blocks.length) {
+    $(".version").textContent = "等待核对";
+    $("#plan").innerHTML =
+      '<div class="warning">本轮修改未生效，已暂停报价和确认。</div>' +
+      blockList() +
+      btn("evidence", "查看原话与字段对照 " + icon("next"));
+    $("#checkout").innerHTML =
+      '<p class="muted">撤回未采纳的要求后，保留上次已核实的条件。仍需重新报价。</p><div class="actions">' +
+      btn("handoff", "转人工", "outline") +
+      btn("withdraw", "核对并撤回", "primary") +
+      "</div>";
+    return;
+  }
   if (plan) {
     details += plan.lines.map((i) => item(i, !done)).join("");
     if (plan.issues?.length)
@@ -301,8 +338,32 @@ function editForm() {
 
 document.addEventListener("click", async (e) => {
   const action = e.target.closest("button")?.dataset.action;
-  if (!action || busy) return;
-  if (Object.hasOwn(demo, action)) return post("message", { text: demo[action] });
+  if (!action) return;
+  if (action === "pausePlan") return stopRun();
+  if (busy) return;
+  if (Object.hasOwn(demo, action)) return sendText(demo[action]);
+  if (action === "sync") return syncOrder();
+  if (action === "switch") return newSession();
+  if (action === "evidence") return showEvidence();
+  if (action === "planInfo") return showPlan();
+  if (action === "oneStep") return runSteps(false);
+  if (action === "continuous") return runSteps(true);
+  if (action === "resumePlan") return post("plan/resume", { run_id: state.plan.run_id });
+  if (action === "withdraw") {
+    withdrawal = { version: state.version, block_ids: state.blocks.map((b) => b.id), confirmed: true };
+    return modal(
+      "撤回以下未采纳的要求",
+      blockList() +
+        '<p>同时撤回本轮未采纳的付款和商品改动。若仍想保留这些条件，请返回并选择转人工。</p><div class="actions">' +
+        btn("close", "保留要求", "outline") +
+        btn("withdrawNow", "确认撤回", "primary") +
+        "</div>",
+    );
+  }
+  if (action === "withdrawNow") {
+    dialog.close();
+    return post("resolve", withdrawal);
+  }
   if (action === "close") dialog.close();
   if (action === "edit") editForm();
   if (action === "order")
@@ -326,10 +387,10 @@ document.addEventListener("click", async (e) => {
           .reverse()
           .map(
             (ev) => `<div class="log"><div class="row">
-       <h3>${esc(labels[ev.operation])} · ${esc(outcomes[ev.outcome] || ev.outcome)}</h3>
+       <h3>${esc(labels[ev.operation] || ev.operation)} · ${esc(outcomes[ev.outcome] || ev.outcome)}</h3>
        <span class="badge">写入 ${ev.writes} 次</span></div>
        <div class="muted">${esc(new Date(ev.at).toLocaleTimeString("zh-CN"))} · v${ev.version} · ${ev.elapsed_ms} ms ${ev.engine ? " · " + esc(ev.engine) : ""}${ev.retry ? " · 幂等重试" : ""}</div>
-       <small>${esc(ev.request_id)}</small></div>`,
+       <small>${esc(ev.request_id)}</small>${eventInfo(ev)}</div>`,
           )
           .join(""),
     );
@@ -363,13 +424,14 @@ document.addEventListener("click", async (e) => {
 });
 $("#verify").onsubmit = async (e) => {
   e.preventDefault();
+  if ($("#scope").value !== state.scope && !(await newSession($("#scope").value))) return;
   await post("verify", Object.fromEntries(new FormData(e.target)));
 };
 $("#send").onsubmit = async (e) => {
   e.preventDefault();
   const input = $("textarea");
   const text = input.value.trim();
-  if (text && (await post("message", { text }))) input.value = "";
+  if (text && (await sendText(text))) input.value = "";
   input.focus();
 };
 $("textarea").onkeydown = (e) => {
@@ -379,7 +441,20 @@ $("textarea").onkeydown = (e) => {
   }
 };
 async function start() {
-  const health = await request("/health");
+  const health = (capabilities = await request("/health"));
+  if (!health.planner) {
+    $("#strategy").hidden = true;
+    $("#strategy").value = "fixed";
+  } else {
+    const strategy = $("#strategy");
+    const saved = sessionStorage.getItem("retail-strategy");
+    if (["fixed", "agent", "auto"].includes(saved)) strategy.value = saved;
+    strategy.onchange = () => sessionStorage.setItem("retail-strategy", strategy.value);
+  }
+  if (health.pilot) {
+    $("#scope").value = "shared";
+    $("#scope").disabled = true;
+  }
   $("#mode").textContent = { offline: "离线演示", veadk: "VeADK 模式", openai: "兼容模型模式" }[
     health.mode
   ];
@@ -391,9 +466,249 @@ async function start() {
       if (error.status !== 404) throw error;
     }
   }
-  render(await request("/api/sessions", {}));
+  render(await request("/api/sessions", { scope: $("#scope").value }));
 }
 start().catch(() => {
   $("#problem").hidden = false;
   $("#problem").textContent = "未能连接本地服务，请检查服务是否启动并刷新此页。";
 });
+
+const toolName = {
+  order: "读取签收订单",
+  payment: "查询付款方式",
+  coffee: "查询咖啡机库存",
+  laptop: "比较笔记本配置",
+  alternatives: "查看备选卡",
+  quote: "核对总差价",
+  handoff: "转人工",
+};
+const planStatus = {
+  running: "查询中",
+  paused: "已暂停",
+  changed: "条件变化",
+  budget: "预算已用完",
+  clarify: "需要补充条件",
+  handoff: "待人工处理",
+  awaiting_confirmation: "等您确认",
+  confirmed: "已确认",
+};
+const sources = {
+  agreement: "原话与模型一致",
+  rule_recovery: "原文规则补全",
+  rules: "原文规则",
+  form: "手动编辑",
+  blocked: "已暂停",
+};
+function blockList() {
+  return state.blocks
+    .map(
+      (b) =>
+        '<div class="log"><b>' +
+        esc(b.label) +
+        "</b><blockquote>" +
+        esc(b.text) +
+        "</blockquote><p>" +
+        esc(b.reason) +
+        "</p></div>",
+    )
+    .join("");
+}
+function readable(value, key) {
+  if (value == null) return "未指定";
+  if (key === "payment" && ["gift_card", "credit_card"].includes(value))
+    return value === "gift_card" ? "礼品卡" : "信用卡";
+  if (Array.isArray(value)) return esc(value.join(" → ") + " bar");
+  if (key === "min_cpu" && typeof value === "number") return "i" + value + " 或更高";
+  return esc(value);
+}
+function showEvidence() {
+  const rows = state.reviews
+    .slice()
+    .reverse()
+    .map((r) => {
+      const fields = r.fields
+        .map(
+          (f) =>
+            '<section class="field"><b>' +
+            esc(f.label) +
+            "</b><blockquote>" +
+            esc(f.fragment) +
+            "</blockquote><dl>" +
+            [
+              ["原值", f.old],
+              ["提议", f.proposed],
+              ["原文核对", f.observed],
+              ["本轮后", f.final],
+            ]
+              .map(([k, v]) => "<dt>" + k + "</dt><dd>" + readable(v, f.field) + "</dd>")
+              .join("") +
+            "</dl></section>",
+        )
+        .join("");
+      return (
+        '<details class="evidence"><summary>v' +
+        r.version +
+        " · " +
+        esc(sources[r.basis] || r.basis) +
+        " · " +
+        esc(r.engine) +
+        "</summary>" +
+        "<p>" +
+        esc(r.text) +
+        "</p>" +
+        fields +
+        r.issues.map((i) => '<div class="warning">' + esc(i.reason) + "</div>").join("") +
+        "</details>"
+      );
+    });
+  modal(
+    "字段与原话对照",
+    rows.length
+      ? "<p>最近 20 轮，未采纳的提议不会改变原值。</p>" + rows.join("")
+      : "<p>收到换货要求后，这里会列出原话、解析提议与实际采纳的值。</p>",
+  );
+  if (rows.length) $("#content details").open = true;
+}
+function eventInfo(event) {
+  const detail = event.step || event.review;
+  let line = event.model
+    ? "<p>" +
+      esc(event.model) +
+      " · " +
+      (event.prompt_tokens == null
+        ? "用量未上报"
+        : "输入 " + event.prompt_tokens + " / 输出 " + event.completion_tokens + " 词元") +
+      "</p>"
+    : "";
+  if (event.error)
+    line += '<p class="warning">' + esc(event.error) + (event.will_retry ? " · 自动重试" : "") + "</p>";
+  if (detail)
+    line +=
+      "<details><summary>" +
+      esc(event.step ? toolName[event.step.tool] : "查看本轮字段") +
+      "</summary><pre>" +
+      esc(JSON.stringify(detail, null, 2)) +
+      "</pre></details>";
+  return line;
+}
+function renderCheckpoint() {
+  const el = $("#checkpoint"),
+    p = state.plan;
+  el.hidden = !p || !!state.receipt;
+  if (el.hidden) return;
+  const last = p.steps.at(-1);
+  const brief = last
+    ? toolName[last.tool] +
+      (last.arguments.pressure ? " " + last.arguments.pressure + " bar" : "") +
+      (last.output.status === "missing" ? " · 无匹配" : "")
+    : "等待第一次决策";
+  let commands = btn("planInfo", p.steps.length + " 步 · " + planStatus[p.status]);
+  if (p.status === "running") {
+    if (!driving && !p.lease) commands += btn("oneStep", "下一步") + btn("continuous", "连续查询");
+    commands += btn("pausePlan", "暂停", "outline");
+  }
+  if (p.status === "paused") commands += btn("resumePlan", "恢复查询", "outline");
+  el.innerHTML =
+    '<div class="checkpoint-row">' +
+    commands +
+    "</div><small>" +
+    esc(brief) +
+    " · " +
+    (p.prompt_tokens + p.completion_tokens) +
+    " 词元</small>";
+}
+function showPlan() {
+  const p = state.plan;
+  modal(
+    "只读查询轨迹",
+    "<p>" +
+      esc(planStatus[p.status]) +
+      " · 模型请求 " +
+      p.calls +
+      " / " +
+      p.limits.calls +
+      " 次 · 重试 " +
+      p.retries +
+      " 次</p>" +
+      "<p>已计量 " +
+      (p.prompt_tokens + p.completion_tokens) +
+      " 词元 · 已用预算 " +
+      (p.active_ms / 1000).toFixed(2) +
+      " 秒 · " +
+      esc(p.reason) +
+      "</p>" +
+      state.events
+        .filter((e) => e.operation === "plan_step" && e.run_id === p.run_id)
+        .map(
+          (e) =>
+            '<div class="log"><b>第 ' +
+            e.attempt +
+            " 次决策 · " +
+            esc(e.step ? toolName[e.step.tool] : "未执行工具") +
+            "</b><p>可选操作 " +
+            e.allowed.map((key) => toolName[key]).join("、") +
+            "</p><small>决策 " +
+            e.model_ms +
+            " ms · 工具 " +
+            (e.step?.tool_ms ?? 0) +
+            " ms</small>" +
+            eventInfo(e) +
+            "</div>",
+        )
+        .join(""),
+  );
+}
+async function newSession(scope = capabilities.pilot ? "shared" : "sandbox") {
+  try {
+    const next = await request("/api/sessions", { scope });
+    $("#scope").value = scope;
+    $("textarea").value = "";
+    $(".form-message").textContent = "";
+    render(next);
+    return true;
+  } catch (e) {
+    notify(e.message);
+    return false;
+  }
+}
+async function syncOrder() {
+  try {
+    render(await request(path()));
+    notify("已同步最新订单。");
+  } catch (e) {
+    notify(e.message);
+  }
+}
+async function sendText(text) {
+  const strategy = $("#strategy").value;
+  const ok = await post("message", {
+    text,
+    strategy: strategy === "fixed" ? "fixed" : "agent",
+    auto: false,
+  });
+  if (ok && strategy === "auto" && state.plan?.status === "running") await runSteps(true);
+  return ok;
+}
+async function runSteps(auto) {
+  const id = state.plan.run_id;
+  driving = true;
+  renderCheckpoint();
+  try {
+    do {
+      if (!(await post("plan/step", { run_id: id }))) break;
+    } while (auto && driving && state.plan?.run_id === id && state.plan.status === "running");
+  } finally {
+    driving = false;
+    renderCheckpoint();
+  }
+}
+async function stopRun() {
+  driving = false;
+  const id = state.plan?.run_id;
+  if (!id) return;
+  try {
+    render(await request(path() + "/plan/stop", { run_id: id }));
+  } catch (e) {
+    notify(e.message);
+  }
+}

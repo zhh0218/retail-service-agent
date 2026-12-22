@@ -23,6 +23,16 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt
       - run: python -m pytest
       - run: python eval/acceptance_http.py
+      - run: python -m eval.shared_http
+      - run: python -m eval.benchmark --profiles rules --repeats 1
+      - run: python -m eval.validate_reports
+      - run: node --check retail/static/app.js
+      - name: Headless browser regression using the local offline API
+        run: |
+          npm install --prefix .data/ui --no-save --ignore-scripts playwright-core@1.58.2
+          .data/ui/node_modules/.bin/playwright-core install --with-deps chromium
+          python -m eval.web
+          NODE_PATH=$PWD/.data/ui/node_modules node eval/static_web.cjs
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -30,6 +40,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - run: docker compose -f compose.pilot.yaml config --quiet
+      - run: PILOT_GGUF=$PWD/example.gguf docker compose -f compose.pilot.yaml -f compose.pilot-model.yaml config --quiet
       - name: Start packaged service and wait for a healthy API
         run: |
           docker compose up --build --detach
@@ -40,7 +52,7 @@ jobs:
       - if: always()
         run: docker compose down
   publish:
-    needs: test
+    needs: [test, container]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: read
@@ -60,6 +72,8 @@ jobs:
           test -s showcase/demo.mp4
           node --check showcase/app.js
           node --check showcase/catalog.js
+          node --check showcase/traces.js
+          node --check showcase/replay.js
       - uses: actions/upload-pages-artifact@v4
         with:
           path: showcase

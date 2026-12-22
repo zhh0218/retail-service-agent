@@ -7,6 +7,7 @@ from uuid import uuid4
 from .dialogue import Preferences, apply_edit, clarification
 from .catalog import DATA
 from .pricing import cards, describe, quote
+from .grounding import inspect_turn, record_review, LABELS
 
 
 def now():
@@ -18,6 +19,12 @@ def fresh(sid=None, version=0, generation=0):
         session_id=sid or uuid4().hex,
         revision=0,
         generation=generation,
+        scope="sandbox",
+        review=None,
+        reviews=[],
+        evidence={},
+        blocks=[],
+        plan=None,
         verified=False,
         order=None,
         customer=None,
@@ -94,6 +101,8 @@ def require_open(state):
 
 def reset(state):
     require_verified(state)
+    if state["scope"] == "shared":
+        raise Problem(409, "shared", "共享订单不可重置。请返回隔离沙盘。")
     user, revision = state["customer"], state["revision"]
     state.update(fresh(state["session_id"], state["version"] + 1, state["generation"] + 1))
     state.update(
@@ -119,7 +128,7 @@ def current_quote(state):
 
 
 def invalidate(state):
-    state.update(version=state["version"] + 1, preview=None, focus=None, handoff=False)
+    state.update(version=state["version"] + 1, preview=None, focus=None, handoff=False, plan=None)
 
 
 def reprice(state, prefs, focus=None):
@@ -138,20 +147,66 @@ def preview(state, order_id, prefs):
     require_open(state)
     if order_id != state["order"]["order_id"]:
         raise Problem(403, "ownership", "该订单不属于本次已核验的换货范围。")
+    if state["blocks"]:
+        raise Problem(409, "blocked", "请先明确处理未核对的条件，不能用表单覆盖。")
     invalidate(state)
+    record_review(
+        state,
+        dict(
+            text="编辑清单",
+            engine="form",
+            basis="form",
+            accepted=True,
+            issues=[],
+            fields=[
+                dict(
+                    field=k,
+                    label=LABELS[k],
+                    fragment="表单选择",
+                    old=state["preferences"][k],
+                    proposed=v,
+                    observed=v,
+                    final=v,
+                )
+                for k, v in prefs.items()
+            ],
+        ),
+    )
     speak(state, "按新的商品和付款条件重新报价。", "user")
     reprice(state, prefs)
 
 
-def message(state, text, edit, failed=False):
+def resolve(state, version, ids):
+    require_open(state)
+    if state["version"] != version or not ids or set(ids) != {b["id"] for b in state["blocks"]}:
+        raise Problem(409, "stale", "待核对的条件已变化，请重新查看。")
+    invalidate(state)
+    state["blocks"] = []
+    speak(state, "明确撤回以上未采纳的要求，保留先前已核实的条件。", "user")
+    speak(state, "已撤回待核对条件。请重新说明需求或编辑清单，仍需单独确认。")
+
+
+def message(state, text, edit, failed=False, engine="rules", defer=False):
     require_open(state)
     speak(state, text, "user")
-    if edit.action == "explain":
+    edit, review = inspect_turn(state, text, edit, engine, failed)
+    if edit.action == "explain" and review["accepted"]:
+        record_review(state, review)
         speak(state, "没有提交。请先核对换货清单，再点击“确认换货”完成明确授权。")
         return
     previous_focus = state["focus"]
     invalidate(state)
+    record_review(state, review)
+    if state["blocks"] and edit.action not in ("handoff", "clear"):
+        speak(
+            state,
+            "已暂停确认。"
+            + " ".join(b["reason"] for b in state["blocks"])
+            + " 请查看原话并明确撤回未采纳的要求，或转人工。",
+        )
+        return
     if edit.action == "clear":
+        state.update(blocks=[], evidence={})
         state["preferences"] = Preferences().model_dump()
         speak(state, "已撤回整份预览，原订单没有改变。")
     elif edit.action == "handoff":
@@ -172,6 +227,9 @@ def message(state, text, edit, failed=False):
             focus = "coffee"
         if previous_focus in ("both", "laptop") and not (prefs["min_cpu"] or edit.remove_laptop):
             focus = "both" if focus == "coffee" else "laptop"
+        if defer and not focus and (prefs["pressures"] or prefs["min_cpu"]):
+            state["preferences"] = prefs
+            return True
         reprice(state, prefs, focus)
 
 
@@ -188,6 +246,9 @@ def simulate(state, action):
     else:
         state.update(low_balance=False, unavailable=[])
     state["payments"] = cards(DATA["user"], state["low_balance"])
+    if state["plan"] and not state["preview"]:
+        invalidate(state)
+        speak(state, "测试环境已变化，请重新查询。")
 
 
 def confirm(state, version, request_id):
@@ -196,6 +257,8 @@ def confirm(state, version, request_id):
     if prior and prior["version"] == version:
         return "replay"
     require_open(state)
+    if state["blocks"]:
+        raise Problem(409, "blocked", "有未处理的换货条件。")
     plan = state["preview"]
     if not plan or plan["version"] != version:
         raise Problem(409, "stale", "该版本已失效，请查看最新清单。")
@@ -231,6 +294,8 @@ def confirm(state, version, request_id):
         payment_label=plan["payment_label"],
         status=order["status"],
     )
+    if state["plan"]:
+        state["plan"].update(status="confirmed", reason="human_confirmation")
     state.update(writes=1, preview=None)
     speak(state, f"确认清单 v{version}，已列全所有换货商品。", "user")
     speak(state, "已提交换货申请。该订单不能再次换货。这里只记录模拟申请，没有扣款或发送邮件。")

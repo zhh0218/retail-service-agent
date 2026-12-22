@@ -56,13 +56,17 @@ function quote() {
 function change(input) {
  if(state.done||!input.trim())return;
  say(input,true);
- if(state.fault&&!/恢复/.test(input))return say("请先点「恢复原方案」，重新核对库存和礼品卡。");
- if(/恢复/.test(input)){state.laptop=true;state.strict=false;state.fault=null;}
+ if(state.fault&&!/^恢复原方案$/.test(input))return say("请先点「恢复原方案」，重新核对库存和礼品卡。");
+ if(/^恢复原方案$/.test(input)){state.laptop=true;state.strict=false;state.fault=null;}
  else if(/^(电脑先不换了|电脑不换了?|只换咖啡机|去掉电脑|笔记本先不换了)$/.test(input))state.laptop=false;
  else if(/^(加回 i7 电脑|两件都换|加回电脑|也换电脑)$/.test(input))state.laptop=true;
  else if(/^(只要|只换|仅限)\s*8\s*(bar)?$/i.test(input))state.strict=true;
  else if(/^(接受|改成|可以用)\s*9\s*(bar)?$/i.test(input))state.strict=false;
- else return say("这个沙盘支持下方的快捷说法。请点击条件修改清单，或用确认按钮提交。自由对话请查看本地版。");
+ else {
+  state.fault="条件待核对";state.blocked=true;state.v++;
+  const warning="沙盘没有完整识别本轮条件，旧报价已失效。要撤回本轮条件请点「恢复原方案」。自由对话请使用本地版。";
+  say(warning);log(warning);result(warning,true);refresh();return;
+ }
  const v=state.v++;
  quote();
  say("V"+v+" 已作废。"+(state.blocked?"没有可售的 8 bar 型号。您能接受 9 bar 吗？":(state.laptop?"两件一起换":"只换咖啡机")+"需补 "+money(state.total)+"，请重新确认。"));

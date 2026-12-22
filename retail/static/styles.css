@@ -929,3 +929,122 @@ dialog::backdrop {
     }
   }
 }
+
+.controls,
+.control-set,
+.checkpoint-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.controls {
+  justify-content: space-between;
+  padding: 10px 18px;
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+.control-set select {
+  margin: 0;
+  width: auto;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.control-set b {
+  color: var(--dark);
+  padding-left: 11px;
+  border-left: 3px solid var(--teal);
+}
+#checkpoint {
+  background: #f0f9f6;
+  border-top: 1px solid #d4ebe5;
+  padding: 8px 20px;
+  font-size: 13px;
+}
+.checkpoint-row {
+  gap: 10px;
+}
+.checkpoint-row button:first-child {
+  font-weight: 650;
+  margin-right: auto;
+}
+#checkpoint small {
+  color: var(--dark);
+}
+body.busy #checkpoint [data-action="pausePlan"] {
+  pointer-events: auto;
+}
+.evidence {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+summary {
+  color: var(--teal);
+  cursor: pointer;
+  padding: 6px 0;
+  font-weight: 600;
+}
+.field {
+  padding: 14px;
+  background: var(--paper);
+  margin: 12px 0;
+  border-radius: 10px;
+}
+blockquote {
+  margin: 8px 0 12px;
+  padding-left: 12px;
+  border-left: 3px solid #7ac8b6;
+  overflow-wrap: anywhere;
+}
+.field dl {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  margin: 0;
+  gap: 5px;
+  font-size: 13px;
+}
+.field dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.field dt {
+  color: var(--muted);
+}
+pre {
+  border-radius: 8px;
+  background: var(--paper);
+  padding: 12px;
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#content p {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 841px) {
+  .workspace > .panel {
+    height: clamp(514px, calc(100dvh - 312px), 760px);
+  }
+  .login {
+    gap: 15px;
+  }
+}
+@media (max-width: 700px) {
+  .controls {
+    padding: 10px 14px;
+    gap: 6px;
+  }
+  .control-set {
+    width: 100%;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  #checkpoint {
+    padding: 8px 14px;
+  }
+  .checkpoint-row {
+    gap: 6px;
+  }
+}

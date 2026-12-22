@@ -26,19 +26,21 @@ async def propose(body, rid):
     ):
         raise HTTPException(503, "请配置模型名、接口和模型密钥")
     from google.adk.agents.run_config import RunConfig
+    from google.adk.tools import ToolContext
     from veadk import Agent, Runner
 
     proposals = []
     usage = {"model_calls": 0, "tool_calls": 0, "prompt_tokens": None, "completion_tokens": None}
 
+    # The consumer already has a structured edit. Stop after the tool to avoid a second generation.
     def propose_preferences(
+        tool_context: ToolContext,
         min_cpu: int | None = None,
         pressures: list[int] | None = None,
-        payment: str | None = None,
+        payment: Literal["gift_card", "credit_card"] | None = None,
         remove_laptop: bool = False,
         remove_coffee: bool = False,
-        action: str = "edit",
-        focus: str | None = None,
+        action: Literal["edit", "clear", "repeat", "clarify", "handoff", "explain"] = "edit",
     ) -> dict:
         """记录顾客本轮提出的换货偏好。只提供发生变化的参数，不提交订单。
 
@@ -49,7 +51,6 @@ async def propose(body, rid):
             remove_laptop: 顾客明确说电脑不换了才为 true。
             remove_coffee: 顾客明确说咖啡机不换了才为 true。
             action: 默认 edit，全部撤回 clear，重新报价 repeat，无法理解 clarify，转人工 handoff，确认 explain。
-            focus: 需要追问规格时填 coffee、laptop 或 both。
         """
         usage["tool_calls"] += 1
         edit = parse_edit(
@@ -60,9 +61,9 @@ async def propose(body, rid):
                 remove_coffee=remove_coffee,
                 remove_laptop=remove_laptop,
                 action=action,
-                focus=focus,
             )
         )
+        tool_context.actions.skip_summarization = True
         proposals.append(edit)
         return {"recorded": True}
 
@@ -86,29 +87,27 @@ async def propose(body, rid):
         model_provider="openai",
         model_api_base=os.environ["MODEL_AGENT_API_BASE"].rstrip("/"),
         model_api_key=os.environ["MODEL_AGENT_API_KEY"],
-        model_extra_config={"temperature": 0, "num_retries": 0, "timeout": 45},
-        instruction="""你是换货助手。每条用户消息都必须调用工具 propose_preferences 一次，提取本轮顾客要求。不能直接输出 JSON，也不要回复文字。工具成功后只回复 OK，不再调用工具。
-“笔记本升级到最便宜的 i9”调用参数 min_cpu=9。
-“电脑先不换了”调用参数 remove_laptop=true。
-“咖啡机先试 7 bar，没有的话试 9 bar，礼品卡补差价”调用参数 pressures=[7,9], payment=gift_card。
-多件商品可一次调用。移除其中一件的同时选择另一件时，同时提供对应的 remove 参数与新条件。
-只有顾客单独要求确认时才用 explain。编辑换货条件时 action 始终使用 edit，已知规格就不要填 focus。
-只提供顾客这次明确提到的参数。""",
+        model_extra_config={
+            "tool_choice": "required",
+            "temperature": 0,
+            "num_retries": 0,
+            "timeout": 45,
+        },
+        instruction="""你是售后换货助手，每轮必须调用一次工具 propose_preferences，不可直接回复或输出 JSON。调用成功后只回复 OK。
+提取本轮变化。忽略“照旧”“原先计划”等描述。请省略所有未变化的字段，遗漏项由系统继承。
+对每件商品分别决定去留。继续用旧的、不动、保留原物指移除该商品，设置 remove 标记，不再填写该件的规格。只换一种商品时移除另一种。付款以新选的卡种为准，原付款不变时省略。
+“暂时不要换电脑，只想换咖啡机到 6 bar”调用参数 remove_laptop=true, pressures=[6]。
+“不换咖啡机，电脑升级到 i5，刷礼品卡”调用参数 remove_coffee=true, min_cpu=5, payment=gift_card。\n“不要用信用卡，换成礼品卡”调用参数 payment=gift_card。
+“咖啡机先试 7 bar，没货就试 6 bar，笔记本至少 i9，礼品卡补差价”调用参数 pressures=[7,6], min_cpu=9, payment=gift_card。
+编辑要求省略 action。单独要求全部撤销时用 action=clear。""",
         tools=[propose_preferences],
         after_model_callback=count_tokens,
     )
     runner = Runner(agent=agent, app_name="retail_preferences")
     await runner.run(
-        messages=(
-            "上一轮偏好（不必重复）" + body.preferences.model_dump_json(exclude_none=True) + "\n"
-            if body.preferences.model_dump(exclude_none=True)
-            else ""
-        )
-        + (f"需要补充 {body.focus}\n" if body.focus else "")
-        + "本轮顾客原话："
-        + body.text,
+        messages=(f"本轮待补充的品类是 {body.focus}。\n" if body.focus else "") + body.text,
         session_id=rid,
-        run_config=RunConfig(max_llm_calls=2),
+        run_config=RunConfig(max_llm_calls=1),
         save_tracing_data=False,
     )
     if len(proposals) != 1 or usage["tool_calls"] != 1:

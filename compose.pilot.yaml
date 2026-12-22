@@ -1,0 +1,35 @@
+name: retail-pilot
+services:
+  retail:
+    image: "${RETAIL_IMAGE:-retail-pilot:local}"
+    build: .
+    init: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    pids_limit: 96
+    cpus: 1
+    mem_limit: 512m
+    tmpfs:
+      - /tmp:size=32m,noexec,nosuid,nodev
+    ports:
+      - "127.0.0.1:18111:8011"
+    environment:
+      RETAIL_PILOT: "1"
+      RETAIL_PILOT_MODEL: offline
+      RETAIL_TENANT: "${PILOT_TENANT:-pilot-store}"
+      RETAIL_DB: "/app/var/${PILOT_DB_FILE:-pilot.sqlite3}"
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"
+    volumes:
+      - pilot_orders:/app/var
+    networks: [pilot]
+networks:
+  pilot:
+    internal: true
+volumes:
+  pilot_orders:

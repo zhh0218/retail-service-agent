@@ -59,7 +59,8 @@ def parse_edit(obj):
 
 
 class Interpreter:
-    def __init__(self, mode, url, model=None, key=None, timeout=60):
+    def __init__(self, mode, url, model=None, key=None, timeout=60, *, requester=urlopen):
+        self.requester = requester
         self.mode, self.url, self.model, self.key, self.timeout = mode, url, model, key, timeout
         if mode == "openai" and not model:
             raise ValueError("请配置 RETAIL_OPENAI_MODEL")
@@ -100,7 +101,7 @@ class Interpreter:
                 payload["response_format"] = {"type": "json_object"}
         req = Request(self.url, headers=headers, data=json.dumps(payload).encode())
         try:
-            with urlopen(req, timeout=self.timeout) as r:
+            with self.requester(req, timeout=self.timeout) as r:
                 data = json.loads(r.read(1048576))
             if self.mode == "veadk":
                 return parse_edit(data["edit"]), Usage.model_validate(data["usage"]).model_dump()

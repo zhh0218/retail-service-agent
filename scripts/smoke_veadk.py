@@ -79,13 +79,13 @@ def main():
                     print("VeADK result", response.status_code, result)
                     assert result["edit"]["min_cpu"] == 7
                     assert (
-                        result["usage"]["tool_calls"] == 1 and result["usage"]["model_calls"] == 2
+                        result["usage"]["tool_calls"] == 1 and result["usage"]["model_calls"] == 1
                     )
-                    assert len(model.calls) == 2 and model.calls[0][0] == "/v1/chat/completions"
+                    assert len(model.calls) == 1 and model.calls[0][0] == "/v1/chat/completions"
                     assert (
                         model.calls[0][1]["tools"][0]["function"]["name"] == "propose_preferences"
                     )
-                    assert model.calls[1][1]["messages"][-1]["role"] == "tool"
+                    assert model.calls[0][1]["tool_choice"] == "required"
         finally:
             model.shutdown()
             worker.join()

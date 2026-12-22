@@ -1,0 +1,22 @@
+{
+  "mode_sequence": [
+    "offline",
+    "llama",
+    "offline"
+  ],
+  "model": "local-qwen",
+  "endpoint": "http://llama:8080/v1/chat/completions",
+  "test_only_mapping": "127.0.0.1:18183",
+  "connections": 6,
+  "steps": [
+    "payment",
+    "order",
+    "coffee",
+    "coffee",
+    "quote"
+  ],
+  "amount_cents": 4205,
+  "preserved": true,
+  "writes": 0,
+  "container": false
+}

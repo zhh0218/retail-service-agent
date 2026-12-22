@@ -68,3 +68,10 @@ git push origin main
 2. `git rev-parse HEAD` 与 `git ls-remote origin refs/heads/main` 的提交号应该一致。它说明源码已同步。Pages 还要等部署任务完成，再打开在线地址强制刷新。
 3. 程序运行数据、原始缓存、模型权重、虚拟环境和个人凭据不属于提交内容。遇到登录提示，通过 Git 自带的凭据管理器登录自己的 GitHub，不要把密钥写进远端 URL、README 或截图。
 4. 如果修改了公共样例数据，先重跑 `eval/check.py` 与导出工具，再看差异。外部来源和许可也要随之更新。仓库中保存的测试结果和视频代表录制时的版本，实际改过流程后需要重新验证。
+
+## 5. 变更模型、评测和回放时如何同步
+
+1. 在 `eval/transactions.json` 写下新表达、初始清单和期望结果。先冻结预期，再改 `retail/grounding.py` 或工具实现。增加新商品时同步调整定价、证据和表单。不要把参考金额、顾客编号或题号放进模型提示或业务规则。
+2. 依次运行 `python -m pytest`、`python -m eval.shared_http` 和 `python -m eval.validate_reports`。脚本会检查现有存档的分组统计、逐行评分、写入和页面回放是否一致。存档不等于新推理。模型配置变化后再按[实测步骤](experiments.md)运行真实模型。
+3. 日常重跑保留在 `var`。要发布新记录，先归档旧的失败版本，核对脱敏和统计口径，再明确指定 `python -m eval.benchmark --output eval/results/transactions`。运行 `python -m eval.validate_reports --export` 从实测样例生成 `showcase/traces.js`。回放 UI 逻辑在 `showcase/replay.js`，另一个独立沙盘仍在 `showcase/app.js`。若改变了评测集，应同时检查回放样本是否仍覆盖缺货和冲突。
+4. [Pages 工作流](../.github/workflows/pages.yml)同时等待测试与容器任务。CI 在 CPU 上运行规则、跨进程和无头浏览器，验证存档并解析两种试点配置，不下载 Qwen 权重，不在 GitHub 上复现收费模型。实际部署由仓库所有者控制。

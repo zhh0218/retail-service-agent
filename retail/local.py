@@ -1,4 +1,5 @@
 """Local Qwen profile. Deliberately sends no credentials to the loopback model."""
+
 from .api import create_app
 from .provider import Interpreter
 

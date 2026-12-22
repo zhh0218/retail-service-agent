@@ -6,6 +6,7 @@
 <title>换货服务台 · Retail Service Agent</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="catalog.js"></script><script defer src="app.js"></script>
+<script defer src="traces.js"></script><script defer src="replay.js"></script>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -13,13 +14,26 @@
   <nav><button id="play">实机录屏</button><a href="https://github.com/zhh0218/retail-service-agent/blob/main/docs/learn.md">分步教程</a><a href="https://github.com/zhh0218/retail-service-agent">GitHub ↗</a></nav>
 </div></header>
 <main class="wrap">
-  <div class="intro"><div><div class="tag">零售售后 &nbsp; / &nbsp; 交互实验</div>
+  <div class="intro"><div><div class="tag">静态沙盘 &nbsp; / &nbsp; 本地实测回放</div>
   <h1>一笔订单，一次换货</h1>
   <p>试试临时删掉电脑，再用之前的报价提交。系统会怎么处理？</p></div>
   <button class="reset" id="reset">↺ &nbsp;重置演示</button></div>
+  <section class="card runbook" id="trace-playback">
+    <div class="heading">本机 Qwen 实测回放 <small>只读 · 本页不发起推理</small></div>
+    <div class="actions" id="examples">
+      <button data-case="fallback">首选缺货后怎么办</button>
+      <button data-case="failure">模型改错商品</button>
+      <button data-case="pause">超出预算条件</button>
+    </div>
+    <div id="trace-body" aria-live="polite">
+      <div><small id="turn"></small><h3 id="operation"></h3><p id="observation"></p></div>
+      <div id="trace-controls"><button id="prior">上一步</button><button id="next">下一步 →</button></div>
+    </div>
+    <details><summary>核对这步的输入、返回值与词元</summary><pre id="measurement"></pre></details>
+  </section>
   <div class="layout">
     <section class="chat card">
-      <div class="heading"><div><span class="dot"></span>售后对话</div><small>模拟顾客已核验</small></div>
+      <div class="heading"><div><span class="dot"></span>售后对话</div><small>独立沙盘 · 模拟顾客已核验</small></div>
       <div id="messages" role="log" aria-live="polite"></div>
       <div class="actions" id="presets"></div>
       <form id="ask"><input autocomplete="off" id="text" aria-label="换货要求" maxlength="100" placeholder="试试说「只要 8 bar」"><button aria-label="发送" title="发送">↑</button></form>
@@ -36,5 +50,5 @@
   <section class="audit card"><div class="heading">操作记录 <small id="writes"></small></div><ol id="log"></ol></section>
   <footer>浏览器沙盘 · 基于 <a href="https://github.com/sierra-research/tau2-bench/tree/9daa383b5fe51615248e320759c86a9e100ba5fa">τ²-Bench</a> 模拟订单。仅本页内存演练，不调用在线模型，不发生扣款。<a href="https://github.com/zhh0218/retail-service-agent/blob/main/docs/acceptance.md">查看后端验收记录 ↗</a></footer>
 </main>
-<dialog id="film"><div class="heading">本地应用实机录屏<button id="close" aria-label="关闭">✕</button></div><video src="demo.mp4" controls playsinline preload="none" aria-label="本地后端演示"></video></dialog>
+<dialog id="film"><div class="heading">本机 Qwen · 恢复查询与回执重放<button id="close" aria-label="关闭">✕</button></div><video src="demo.mp4" controls playsinline preload="none" aria-label="本地后端演示"></video></dialog>
 </body></html>

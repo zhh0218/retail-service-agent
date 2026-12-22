@@ -1,0 +1,253 @@
+{
+  "ok": [
+    {
+      "request_id": "a3be0098734d42029d84ea6bb696198e",
+      "at": "2026-12-22T17:17:12.944+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 0,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.48,
+      "turn_id": "45543445b1424d3289f37da5da7f062e"
+    },
+    {
+      "request_id": "45543445b1424d3289f37da5da7f062e",
+      "at": "2026-12-22T17:17:18.099+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 5157.27,
+      "engine": "veadk",
+      "model_calls": 1,
+      "strategy": "fixed",
+      "model": "local-qwen",
+      "model_ms": 5142.91,
+      "prompt_tokens": 825,
+      "completion_tokens": 29,
+      "tool_calls": 1,
+      "review": {
+        "text": "想换一台9 bar的咖啡机，差价走礼品卡。",
+        "engine": "veadk",
+        "proposal": {
+          "pressures": [
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "pressures": [
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "agreement",
+        "fields": [
+          {
+            "field": "pressures",
+            "label": "压力或咖啡机去留",
+            "fragment": "想换一台9 bar的咖啡机，差价走礼品卡。",
+            "old": null,
+            "proposed": [
+              9
+            ],
+            "observed": [
+              9
+            ],
+            "final": [
+              9
+            ]
+          },
+          {
+            "field": "payment",
+            "label": "付款方式",
+            "fragment": "差价走礼品卡",
+            "old": null,
+            "proposed": "gift_card",
+            "observed": "gift_card",
+            "final": "gift_card"
+          }
+        ],
+        "issues": [],
+        "accepted": true,
+        "provider_failed": false,
+        "version": 1
+      }
+    }
+  ],
+  "failure": [
+    {
+      "request_id": "2bb2c3d61f784ce8b4ca034768c7d455",
+      "at": "2026-12-22T17:17:19.981+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.25,
+      "turn_id": "8c0adf444ae34a6c98b6541e071d2e31"
+    },
+    {
+      "request_id": "8c0adf444ae34a6c98b6541e071d2e31",
+      "at": "2026-12-22T17:17:20.285+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 2,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 306.05,
+      "engine": "veadk",
+      "model_calls": 1,
+      "strategy": "fixed",
+      "model": "local-qwen",
+      "model_ms": 293.22,
+      "prompt_tokens": 828,
+      "completion_tokens": 35,
+      "tool_calls": 1,
+      "review": {
+        "text": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+        "engine": "veadk",
+        "proposal": {
+          "action": "edit",
+          "remove_coffee": true,
+          "remove_laptop": true
+        },
+        "extracted": {
+          "action": "edit",
+          "remove_coffee": true,
+          "remove_laptop": false
+        },
+        "basis": "blocked",
+        "fields": [
+          {
+            "field": "pressures",
+            "label": "压力或咖啡机去留",
+            "fragment": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+            "old": [
+              9
+            ],
+            "proposed": null,
+            "observed": null,
+            "final": [
+              9
+            ]
+          },
+          {
+            "field": "min_cpu",
+            "label": "处理器或电脑去留",
+            "fragment": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+            "old": 7,
+            "proposed": null,
+            "observed": 7,
+            "final": 7
+          }
+        ],
+        "issues": [
+          {
+            "id": "8911be8a7ea04ed8b9cedb4804cbaed5",
+            "field": "min_cpu",
+            "label": "处理器或电脑去留",
+            "text": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+            "reason": "处理器或电脑去留提议与原话不一致，或变更缺少原文依据。"
+          }
+        ],
+        "accepted": false,
+        "provider_failed": false,
+        "version": 2
+      }
+    }
+  ],
+  "pause": [
+    {
+      "request_id": "28c8fb092451490c8b4f3cb7cda553c4",
+      "at": "2026-12-22T17:17:22.956+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.81,
+      "turn_id": "2be05cf1468a48cd85122d697533a681"
+    },
+    {
+      "request_id": "2be05cf1468a48cd85122d697533a681",
+      "at": "2026-12-22T17:17:23.352+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 2,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 399.04,
+      "engine": "veadk",
+      "model_calls": 1,
+      "strategy": "fixed",
+      "model": "local-qwen",
+      "model_ms": 380.6,
+      "prompt_tokens": 826,
+      "completion_tokens": 26,
+      "tool_calls": 1,
+      "review": {
+        "text": "两件加起来最多补40美元，超过就先别办。",
+        "engine": "veadk",
+        "proposal": {
+          "action": "clarify",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "action": "clarify",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "blocked",
+        "fields": [
+          {
+            "field": "budget",
+            "label": "预算",
+            "fragment": "两件加起来最多补40美元",
+            "old": null,
+            "proposed": null,
+            "observed": "两件加起来最多补40美元，超过就先别办。",
+            "final": null
+          },
+          {
+            "field": "action",
+            "label": "操作",
+            "fragment": "两件加起来最多补40美元，超过就先别办",
+            "old": null,
+            "proposed": null,
+            "observed": "两件加起来最多补40美元，超过就先别办。",
+            "final": null
+          }
+        ],
+        "issues": [
+          {
+            "id": "55e87285e700466e96402caf2ac0eff1",
+            "field": "budget",
+            "label": "预算",
+            "text": "两件加起来最多补40美元，超过就先别办。",
+            "reason": "预算条件超出可自动核对的范围，未更改商品或卡种。"
+          },
+          {
+            "id": "36f04934caa54d3d8d497aaea49015e6",
+            "field": "action",
+            "label": "操作",
+            "text": "两件加起来最多补40美元，超过就先别办。",
+            "reason": "操作条件超出可自动核对的范围，未更改商品或卡种。"
+          }
+        ],
+        "accepted": false,
+        "provider_failed": false,
+        "version": 2
+      }
+    }
+  ]
+}

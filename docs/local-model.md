@@ -50,3 +50,18 @@ Get-FileHash .\Qwen3-1.7B-Q8_0.gguf -Algorithm SHA256
 - `/test` 返回 502，先对相同输入检查模型是否返回合法 JSON、是否给出互相矛盾的字段。不要直接绕过类型校验。
 - 能生成 JSON 但金额不对，先看提议中的 CPU、压力优先级和删除动作，再看候选筛选。金额由服务计算，增加模型输出长度不会修复定价逻辑。
 - 需要回到可预测的演示时，停止应用后用 `.\start.cmd` 重启。最后停止模型窗口释放推理资源。
+
+## 第五步　看模型根据工具结果选下一步
+
+本机直连入口自动启用规划器，默认仍按固定流程办理。打开「模型逐步查询」模式，先发第一条咖啡机需求。按下一步查询，查看每一步的可选集合和实际输入。点击「暂停」再刷新，恢复后可继续运行。查到 9 bar 后检查 `plan.steps` 中没有无故再查 7 bar。点击「确认换货」前不会登记申请。规划请求要求模型端点支持 JSON 对象和可核算的用量，返回格式异常会触发有限重试和暂停。
+
+若选择 VeADK 提取，独立主服务还需指定 `RETAIL_PLANNER_URL=http://127.0.0.1:18183/v1` 与 `RETAIL_PLANNER_MODEL=local-qwen`。按[安装与启动](implementation.md)配置两套环境。VeADK 每轮只调用一次 `propose_preferences`，不再追加模型总结。逐步规划的多次兼容模型调用有独立的请求号和用量。不要把这两段合计误写成一次推理。
+
+```powershell
+.\.venv\Scripts\python -m eval.benchmark --profiles openai openai-agent --repeats 2
+.\.venv\Scripts\python -m eval.benchmark --profiles veadk veadk-agent --repeats 2
+.\.venv\Scripts\python -m eval.web --local
+.\.venv-tau\Scripts\python -m eval.free_tau
+```
+
+测量时让其他请求暂停，避免单槽模型排队影响耗时。自由对话单独使用 0.25 温度，模拟顾客由官方 UserSimulator 生成。结果的用途与限制见[实测报告](experiments.md)。仅在需要验证内部试点开关时运行 `python -m eval.pilot_switch`，它会在测试进程中将内部模型服务名映射至本机真实端点。

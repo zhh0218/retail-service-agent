@@ -96,11 +96,33 @@
               pattern="[0-9]{5}"
               autocomplete="off"
           /></label>
+          <label id="scope-picker"
+            >订单模式
+            <select id="scope">
+              <option value="sandbox">隔离沙盘 · 单独体验，可重置</option>
+              <option value="shared">共享订单 · 跨会话同步，不可重置</option>
+            </select>
+          </label>
           <button class="primary" type="submit">
             核验并查单 <svg><use href="#icon-next" /></svg>
           </button>
           <div class="form-message" role="alert"></div>
         </form>
+      </section>
+      <section id="workbench" class="panel controls" aria-label="办理设置" hidden>
+        <div class="control-set">
+          <b id="session-kind"></b>
+          <button class="link" data-action="sync">同步订单</button>
+          <button class="link" data-action="switch">新建会话</button>
+        </div>
+        <div class="control-set">
+          <button class="link" data-action="evidence">查看字段依据</button>
+          <select id="strategy" aria-label="选择办理流程">
+            <option value="fixed">固定流程</option>
+            <option value="agent">模型逐步查询</option>
+            <option value="auto">模型连续查询</option>
+          </select>
+        </div>
       </section>
       <div class="workspace" hidden>
         <section class="panel conversation" aria-label="售后对话">
@@ -113,6 +135,7 @@
             >
           </div>
           <div class="thread" id="thread" role="log" aria-live="polite"></div>
+          <div id="checkpoint" hidden aria-live="polite"></div>
           <div class="entry">
             <div id="suggestions"></div>
             <form id="send">

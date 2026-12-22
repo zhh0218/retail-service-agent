@@ -2,6 +2,6 @@
 
 import os
 
-for key in ("RETAIL_OPENAI_BASE_URL", "RETAIL_OPENAI_API_KEY", "RETAIL_VEADK_URL"):
+for key in [k for k in os.environ if k.startswith("RETAIL_")]:
     os.environ.pop(key, None)
 os.environ["RETAIL_DB"] = "var/pytest-bootstrap.sqlite3"

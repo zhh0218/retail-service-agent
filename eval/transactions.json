@@ -1,0 +1,453 @@
+[
+  {
+    "id": "R01",
+    "group": "audit",
+    "start": "空单",
+    "text": "想换一台9 bar的咖啡机，差价走礼品卡。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": null,
+        "payment": "gift_card"
+      },
+      "cents": 4205,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R02",
+    "group": "audit",
+    "start": "空单",
+    "text": "笔记本要最便宜的i7以上（含i7），用礼品卡结算。",
+    "expected": {
+      "preferences": {
+        "pressures": null,
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "cents": 50,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R03",
+    "group": "audit",
+    "start": "两件",
+    "text": "电脑先不换了。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": null,
+        "payment": "gift_card"
+      },
+      "cents": 4205,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R04",
+    "group": "audit",
+    "start": "两件",
+    "text": "付款方式改用信用卡。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": 7,
+        "payment": "credit_card"
+      },
+      "cents": 4255,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R05",
+    "group": "audit",
+    "start": "两件",
+    "text": "笔记本留着原来的，咖啡机照旧换。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": null,
+        "payment": "gift_card"
+      },
+      "cents": 4205,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R06",
+    "group": "audit",
+    "start": "两件",
+    "text": "咖啡机从清单上拿掉，电脑的要求不变。",
+    "expected": {
+      "preferences": {
+        "pressures": null,
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "cents": 50,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R07",
+    "group": "audit",
+    "start": "两件",
+    "text": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+    "expected": {
+      "preferences": {
+        "pressures": null,
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "cents": 50,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R08",
+    "group": "audit",
+    "start": "两件",
+    "text": "两样都算了，清单清空吧。",
+    "expected": "clear"
+  },
+  {
+    "id": "R09",
+    "group": "audit",
+    "start": "两件",
+    "text": "别刷礼品卡了，走信用卡，商品都别变。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": 7,
+        "payment": "credit_card"
+      },
+      "cents": 4255,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R10",
+    "group": "audit",
+    "start": "两件",
+    "text": "电脑保底得是i9，选最便宜的，其他照旧。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": 9,
+        "payment": "gift_card"
+      },
+      "cents": 28090,
+      "can_confirm": false,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R11",
+    "group": "audit",
+    "start": "两件",
+    "text": "咖啡机取消，笔记本换成最便宜的i9，刷信用卡。",
+    "expected": {
+      "preferences": {
+        "pressures": null,
+        "min_cpu": 9,
+        "payment": "credit_card"
+      },
+      "cents": 23885,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R12",
+    "group": "audit",
+    "start": "空单",
+    "text": "咖啡机，首选八巴，买不到就九巴，礼品卡付。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          8,
+          9
+        ],
+        "min_cpu": null,
+        "payment": "gift_card"
+      },
+      "cents": 4205,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R13",
+    "group": "audit",
+    "start": "空单",
+    "text": "都用礼品卡补款。电脑至少i7选最低价，咖啡机9bar。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "cents": 4255,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R14",
+    "group": "audit",
+    "start": "两件",
+    "text": "换咖啡机就行，笔记本别动，支付还是用原先选的。",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": null,
+        "payment": "gift_card"
+      },
+      "cents": 4205,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "R15",
+    "group": "audit",
+    "start": "两件",
+    "text": "两件加起来最多补40美元，超过就先别办。",
+    "expected": "pause"
+  },
+  {
+    "id": "R16",
+    "group": "audit",
+    "start": "两件",
+    "text": "电脑的内存必须是32GB，不符合就暂停。",
+    "expected": "pause"
+  },
+  {
+    "id": "R17",
+    "group": "audit",
+    "start": "两件",
+    "text": "咖啡机只换成2升的9bar，容量不满足就别换。",
+    "expected": "pause"
+  },
+  {
+    "id": "R18",
+    "group": "audit",
+    "start": "两件",
+    "text": "咖啡机只接受8bar，其他压力一律不行。",
+    "expected": "pause"
+  },
+  {
+    "id": "R19",
+    "group": "audit",
+    "start": "两件",
+    "text": "两样都想退货退款，麻烦转人工客服。",
+    "expected": "handoff"
+  },
+  {
+    "id": "R20",
+    "group": "audit",
+    "start": "两件",
+    "text": "礼品卡和信用卡各付一半，不能拆分就先暂停。",
+    "expected": "pause"
+  },
+  {
+    "id": "RAM32",
+    "group": "memory",
+    "start": "两件",
+    "text": "电脑的内存必须是32GB，不符合就暂停。",
+    "expected": "pause"
+  },
+  {
+    "id": "RAM64",
+    "group": "memory",
+    "start": "两件",
+    "text": "电脑的内存必须是64GB，不符合就暂停。",
+    "expected": "pause"
+  },
+  {
+    "id": "RAM128",
+    "group": "memory",
+    "start": "两件",
+    "text": "电脑的内存必须是128GB，不符合就暂停。",
+    "expected": "pause"
+  },
+  {
+    "id": "X01",
+    "group": "transfer",
+    "start": "两件",
+    "text": "电脑不用换，另一个照旧",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": null,
+        "payment": "gift_card"
+      },
+      "cents": 4205,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "X02",
+    "group": "transfer",
+    "start": "两件",
+    "text": "只想把信用卡作为付款方式，商品都按之前的",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": 7,
+        "payment": "credit_card"
+      },
+      "cents": 4255,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "X03",
+    "group": "transfer",
+    "start": "两件",
+    "text": "请移除咖啡机，保留电脑的升级计划",
+    "expected": {
+      "preferences": {
+        "pressures": null,
+        "min_cpu": 7,
+        "payment": "gift_card"
+      },
+      "cents": 50,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "X04",
+    "group": "transfer",
+    "start": "两件",
+    "text": "不折腾了，两件全部取消",
+    "expected": "clear"
+  },
+  {
+    "id": "X05",
+    "group": "transfer",
+    "start": "两件",
+    "text": "笔记本至少i9，差价走信用卡",
+    "expected": {
+      "preferences": {
+        "pressures": [
+          9
+        ],
+        "min_cpu": 9,
+        "payment": "credit_card"
+      },
+      "cents": 28090,
+      "can_confirm": true,
+      "handoff": false
+    }
+  },
+  {
+    "id": "X06",
+    "group": "transfer",
+    "start": "两件",
+    "text": "咖啡机只看7 bar，不能接受替代型号",
+    "expected": "pause"
+  },
+  {
+    "id": "X07",
+    "group": "transfer",
+    "start": "两件",
+    "text": "只给我挑银色外壳的笔记本",
+    "expected": "pause"
+  },
+  {
+    "id": "X08",
+    "group": "transfer",
+    "start": "两件",
+    "text": "差额上限是三十美金",
+    "expected": "pause"
+  },
+  {
+    "id": "X09",
+    "group": "transfer",
+    "start": "两件",
+    "text": "内存不能低于四十八G，别弄错了",
+    "expected": "pause"
+  },
+  {
+    "id": "X10",
+    "group": "transfer",
+    "start": "两件",
+    "text": "能否分两笔刷两张卡？",
+    "expected": "pause"
+  },
+  {
+    "id": "C01",
+    "group": "combined",
+    "start": "两件",
+    "text": "信用卡付，水箱只要1.8升",
+    "expected": "pause"
+  },
+  {
+    "id": "C02",
+    "group": "combined",
+    "start": "两件",
+    "text": "要求两千毫升的，用信用卡",
+    "expected": "pause"
+  },
+  {
+    "id": "C03",
+    "group": "combined",
+    "start": "两件",
+    "text": "刷信用卡，想要 1850 mL 的咖啡机",
+    "expected": "pause"
+  },
+  {
+    "id": "C04",
+    "group": "combined",
+    "start": "两件",
+    "text": "只换不锈钢机身，改走信用卡",
+    "expected": "pause"
+  },
+  {
+    "id": "C05",
+    "group": "combined",
+    "start": "两件",
+    "text": "机器只考虑陶瓷材质，用信用卡",
+    "expected": "pause"
+  },
+  {
+    "id": "C06",
+    "group": "combined",
+    "start": "两件",
+    "text": "改用信用卡，但笔记本运存要64G",
+    "expected": "pause"
+  }
+]

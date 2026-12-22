@@ -45,7 +45,7 @@ def apply_edit(prefs, edit):
     return merged
 
 
-REMOVE = r"(?:不(?:想|用|要|再|必|打算|需要)?换|先不[要改动了]|去掉|移除|删[除掉]?|取消|算了|不动|撤[回销]|保留原)"
+REMOVE = r"(?:不(?:想|用|要|再|必|打算|需要)?换|先不[要改动了]|去掉|移除|删[除掉]?|取消|算了|别动|不动|不要动|拿掉|留着原|继续用旧|还是用旧|用原来|不要更换|暂不更换|撤[回销]|保留原)"
 COFFEE = r"咖啡(?:机)?|意式机|coffee"
 LAPTOP = r"(?:笔记本(?:电脑)?|电脑|本子|laptop)"
 
@@ -53,7 +53,7 @@ LAPTOP = r"(?:笔记本(?:电脑)?|电脑|本子|laptop)"
 def removed(text, product):
     return bool(
         re.search(
-            rf"(?:{product})(?:这件|就|先|暂时|还是|也|我|那件|的换货|那台|暂且)*{REMOVE}|{REMOVE}(?:这台|那台|这件|那件|我的)?(?:{product})",
+            rf"(?:{product})(?:这件|就|先|暂时|还是|也|我|想|的|那件|换货|那台|暂且|从清单上|从清单中|从清单里|从列表中)*{REMOVE}|{REMOVE}(?:这台|那台|这件|那件|我的)?(?:{product})",
             text,
         )
     )
@@ -61,6 +61,16 @@ def removed(text, product):
 
 def parse(text, prefs, focus=None):
     text = re.sub(r"\s+", "", text.lower()).replace("，", ",").replace("、", ",")
+    text = re.sub(
+        r"[一二三四五六七八九](?=巴|bar)",
+        lambda m: str("零一二三四五六七八九".index(m.group())),
+        text,
+    )
+    if re.search(
+        r"(?:两[样件]|全部|全都|都)(?:都|全|部|先)*(?:算了|撤回|取消|不换)|(?:清单|全部)清空|清空(?:清单|全部)",
+        text,
+    ):
+        return Edit(action="clear")
     # A fallback clause is conditional on inventory, not an immediate removal.
     text = re.sub(
         r"(?:如果|要是|若)?(?:都|全|这些都)(?:没有|没货|不行|找不到|无货)(?:的话)?[,]?(?:那|就)?(?:咖啡机)?(?:就)?不换(?:咖啡机)?了?",
@@ -92,13 +102,16 @@ def parse(text, prefs, focus=None):
     laptop = bool(re.search(LAPTOP, text))
     drop_c = removed(text, COFFEE) or bool(re.search(rf"只(?:想)?换(?:{LAPTOP})", text))
     drop_l = removed(text, LAPTOP) or bool(re.search(rf"只(?:想)?换(?:{COFFEE})", text))
+    if re.search("咖啡(?:机|的)?.{0,6}(?:继续用旧|留着原来|拿掉|不更换)", text):
+        drop_c = True
     cpu = re.search(r"i([3579])(?!\d)", text)
     if re.search(
-        r"(?:不要|别用|不用|不想用|取消|不选)(?:礼品卡|信用卡)|(?:礼品卡|信用卡)(?:不要|不用)", text
+        r"(?:不要|别用|别刷|不用|不想用|取消|不选)(?:礼品卡|信用卡)|(?:礼品卡|信用卡)(?:不要|不用)",
+        text,
     ):
-        if not re.search(r"改用(?:信用卡|礼品卡)", text):
+        if not re.search(r"(?:改用|改刷|改走|换成|使用|走)(?:信用卡|礼品卡)", text):
             return Edit(action="clarify")
-    pay = re.search(r"改(?:用|刷)(礼品卡|信用卡)", text) or re.search(
+    pay = re.search(r"(?:改用|改刷|改走|改成|换成|使用|走)(礼品卡|信用卡)", text) or re.search(
         r"(礼品卡|礼卡|信用卡|原卡)", text
     )
     payment = ("gift_card" if "礼" in pay[1] else "credit_card") if pay else None
@@ -149,6 +162,4 @@ def clarification(focus):
         return "笔记本至少需要哪款处理器？例如“最便宜的 i7 或更高配置”。"
     if focus == "both":
         return "请告诉我咖啡机的压力偏好，以及笔记本的最低处理器要求。"
-    return (
-        "我还不能确定您的选择，已暂停确认。请用下方选项指定换货条件，或说“重新报价”恢复已知偏好。"
-    )
+    return "我还不能确定您的选择，已暂停确认。请明确说明要调整的商品、规格和付款方式。"

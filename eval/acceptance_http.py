@@ -33,14 +33,16 @@ def request(url, data=None, expected=200, method=None):
 
 
 @contextmanager
-def start(directory):
+def start(directory, port=None, *, config=None):
     with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
+        sock.bind(("127.0.0.1", port or 0))
         port = str(sock.getsockname()[1])
     env = os.environ.copy()
     env["RETAIL_DB"] = str(Path(directory) / "demo.db")
-    env.pop("RETAIL_VEADK_URL", None)
-    env.pop("RETAIL_OPENAI_BASE_URL", None)
+    for key in list(env):
+        if key.startswith("RETAIL_") and key != "RETAIL_DB":
+            env.pop(key)
+    env.update(config or {})
     # Launch the interpreter directly on Windows. The venv launcher otherwise
     # spawns a child which could outlive the disposable server process.
     exe = sys.executable
@@ -48,14 +50,14 @@ def start(directory):
         exe = sys._base_executable
         env["PYTHONPATH"] = str(Path(sys.prefix) / "Lib" / "site-packages")
     cmd = [exe, "-m", "uvicorn", "retail.api:app", "--port", port, "--host", "127.0.0.1"]
-    with (Path(directory) / "server.log").open("w") as log:
+    with (Path(directory) / f"server-{port}.log").open("w") as log:
         proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
     url = "http://127.0.0.1:" + port
     try:
         for _ in range(300):
             if proc.poll() is not None:
                 raise RuntimeError(
-                    (Path(directory) / "server.log").read_text(errors="replace")[-2000:]
+                    (Path(directory) / f"server-{port}.log").read_text(errors="replace")[-2000:]
                 )
             try:
                 request(url + "/health")

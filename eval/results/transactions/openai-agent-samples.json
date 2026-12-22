@@ -1,0 +1,912 @@
+{
+  "ok": [
+    {
+      "request_id": "f145f46cd4264a6895be62614521fa6b",
+      "at": "2026-12-22T17:16:39.662+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 0,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.59,
+      "turn_id": "e9d96c665606423992cd0463d6b56fee"
+    },
+    {
+      "request_id": "e9d96c665606423992cd0463d6b56fee",
+      "at": "2026-12-22T17:16:39.763+00:00",
+      "operation": "plan_start",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 101.73,
+      "engine": "openai",
+      "model_calls": 1,
+      "strategy": "agent",
+      "model": "local-qwen",
+      "model_ms": 87.28,
+      "prompt_tokens": 472,
+      "completion_tokens": 7,
+      "tool_calls": 0,
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "review": {
+        "text": "想换一台9 bar的咖啡机，差价走礼品卡。",
+        "engine": "openai",
+        "proposal": {
+          "pressures": [
+            9
+          ],
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "pressures": [
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "rule_recovery",
+        "fields": [
+          {
+            "field": "pressures",
+            "label": "压力或咖啡机去留",
+            "fragment": "想换一台9 bar的咖啡机，差价走礼品卡。",
+            "old": null,
+            "proposed": [
+              9
+            ],
+            "observed": [
+              9
+            ],
+            "final": [
+              9
+            ]
+          },
+          {
+            "field": "payment",
+            "label": "付款方式",
+            "fragment": "差价走礼品卡",
+            "old": null,
+            "proposed": null,
+            "observed": "gift_card",
+            "final": "gift_card"
+          }
+        ],
+        "issues": [],
+        "accepted": true,
+        "provider_failed": false,
+        "version": 1
+      }
+    },
+    {
+      "request_id": "7f7ac276b37f473f81d3642d30b3ad80",
+      "at": "2026-12-22T17:16:39.775+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.09,
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "decision_id": "32129a5df8064494a4fd4695a3412535"
+    },
+    {
+      "request_id": "32129a5df8064494a4fd4695a3412535",
+      "at": "2026-12-22T17:16:39.885+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 99.53,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "model_calls": 1,
+      "attempt": 1,
+      "allowed": [
+        "order",
+        "payment"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 185,
+      "completion_tokens": 6,
+      "model_ms": 97.48,
+      "step": {
+        "tool": "payment",
+        "arguments": {
+          "source": "gift_card"
+        },
+        "output": {
+          "status": "found",
+          "source": "gift_card",
+          "id": "gift_card_9368765",
+          "label": "礼品卡",
+          "balance_cents": 8500
+        },
+        "tool_ms": 0.016,
+        "request_id": "32129a5df8064494a4fd4695a3412535",
+        "attempt": 1,
+        "model_ms": 97.48
+      },
+      "stop_reason": "found",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "58a8de1a1f244321b40c58ac8338599b",
+      "at": "2026-12-22T17:16:39.900+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.17,
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "decision_id": "247cc81255c54094b37d2426a8621c40"
+    },
+    {
+      "request_id": "247cc81255c54094b37d2426a8621c40",
+      "at": "2026-12-22T17:16:39.986+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 76.14,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "model_calls": 1,
+      "attempt": 2,
+      "allowed": [
+        "order"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 194,
+      "completion_tokens": 6,
+      "model_ms": 73.65,
+      "step": {
+        "tool": "order",
+        "arguments": {
+          "order_id": "#W5838674"
+        },
+        "output": {
+          "status": "delivered",
+          "items": {
+            "coffee": "7441167885",
+            "laptop": "3478699712"
+          }
+        },
+        "tool_ms": 0.019,
+        "request_id": "247cc81255c54094b37d2426a8621c40",
+        "attempt": 2,
+        "model_ms": 73.65
+      },
+      "stop_reason": "delivered",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "affd8243eb8e4cf98b2a98362057b192",
+      "at": "2026-12-22T17:16:39.999+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.33,
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "decision_id": "27b78c9f0de44256ace18ceb28fdfe76"
+    },
+    {
+      "request_id": "27b78c9f0de44256ace18ceb28fdfe76",
+      "at": "2026-12-22T17:16:40.080+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 68.93,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "model_calls": 1,
+      "attempt": 3,
+      "allowed": [
+        "coffee"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 209,
+      "completion_tokens": 6,
+      "model_ms": 67.13,
+      "step": {
+        "tool": "coffee",
+        "arguments": {
+          "item_id": "7441167885",
+          "pressure": 9
+        },
+        "output": {
+          "status": "found",
+          "name": "咖啡机",
+          "product_id": "4354588079",
+          "old_item_id": "7441167885",
+          "new_item_id": "3815173328",
+          "old_options": {
+            "pressure": "15 bar",
+            "capacity": "1.5L",
+            "type": "capsule"
+          },
+          "new_options": {
+            "pressure": "9 bar",
+            "capacity": "1.5L",
+            "type": "capsule"
+          },
+          "old_cents": 286637,
+          "new_cents": 290842,
+          "delta_cents": 4205,
+          "reason": "容量和类型不变，按偏好选 9 bar。"
+        },
+        "tool_ms": 0.043,
+        "request_id": "27b78c9f0de44256ace18ceb28fdfe76",
+        "attempt": 3,
+        "model_ms": 67.13
+      },
+      "stop_reason": "found",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "43ba32a5289b48fb879e57ea737e5683",
+      "at": "2026-12-22T17:16:40.093+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.1,
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "decision_id": "5cf7b60a37154e489b6ca02df94a4b19"
+    },
+    {
+      "request_id": "5cf7b60a37154e489b6ca02df94a4b19",
+      "at": "2026-12-22T17:16:40.181+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 76.02,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "2ab69dcd6d444178a33c16ce17b97b10",
+      "model_calls": 1,
+      "attempt": 4,
+      "allowed": [
+        "quote"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 260,
+      "completion_tokens": 6,
+      "model_ms": 73.45,
+      "step": {
+        "tool": "quote",
+        "arguments": {
+          "selected": [
+            "3815173328"
+          ],
+          "payment_method_id": "gift_card_9368765",
+          "amount_cents": 4205
+        },
+        "output": {
+          "status": "ready",
+          "preview": {
+            "version": 1,
+            "order_id": "#W5838674",
+            "lines": [
+              {
+                "name": "咖啡机",
+                "product_id": "4354588079",
+                "old_item_id": "7441167885",
+                "new_item_id": "3815173328",
+                "old_options": {
+                  "pressure": "15 bar",
+                  "capacity": "1.5L",
+                  "type": "capsule"
+                },
+                "new_options": {
+                  "pressure": "9 bar",
+                  "capacity": "1.5L",
+                  "type": "capsule"
+                },
+                "old_cents": 286637,
+                "new_cents": 290842,
+                "delta_cents": 4205,
+                "reason": "容量和类型不变，按偏好选 9 bar。"
+              }
+            ],
+            "total_cents": 4205,
+            "payment_method_id": "gift_card_9368765",
+            "payment_label": "礼品卡",
+            "issues": [],
+            "can_confirm": true
+          }
+        },
+        "tool_ms": 0.093,
+        "request_id": "5cf7b60a37154e489b6ca02df94a4b19",
+        "attempt": 4,
+        "model_ms": 73.45
+      },
+      "stop_reason": "ready",
+      "plan_status": "awaiting_confirmation"
+    }
+  ],
+  "failure": [
+    {
+      "request_id": "e5db206f90a849208988ce821450cc1e",
+      "at": "2026-12-22T17:16:43.984+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.43,
+      "turn_id": "ebb699574dcb4e4eac64127bbff6db82"
+    },
+    {
+      "request_id": "ebb699574dcb4e4eac64127bbff6db82",
+      "at": "2026-12-22T17:16:44.105+00:00",
+      "operation": "plan_start",
+      "outcome": "ok",
+      "version": 2,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 121.65,
+      "engine": "openai",
+      "model_calls": 1,
+      "strategy": "agent",
+      "model": "local-qwen",
+      "model_ms": 107.4,
+      "prompt_tokens": 475,
+      "completion_tokens": 8,
+      "tool_calls": 0,
+      "review": {
+        "text": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+        "engine": "openai",
+        "proposal": {
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": true
+        },
+        "extracted": {
+          "action": "edit",
+          "remove_coffee": true,
+          "remove_laptop": false
+        },
+        "basis": "blocked",
+        "fields": [
+          {
+            "field": "pressures",
+            "label": "压力或咖啡机去留",
+            "fragment": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+            "old": [
+              9
+            ],
+            "proposed": [
+              9
+            ],
+            "observed": null,
+            "final": [
+              9
+            ]
+          },
+          {
+            "field": "min_cpu",
+            "label": "处理器或电脑去留",
+            "fragment": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+            "old": 7,
+            "proposed": null,
+            "observed": 7,
+            "final": 7
+          }
+        ],
+        "issues": [
+          {
+            "id": "32eaf6194c6f4b2199f3a6658bd6ca36",
+            "field": "min_cpu",
+            "label": "处理器或电脑去留",
+            "text": "那台做咖啡的我想继续用旧的，另一件按原计划换。",
+            "reason": "处理器或电脑去留提议与原话不一致，或变更缺少原文依据。"
+          }
+        ],
+        "accepted": false,
+        "provider_failed": false,
+        "version": 2
+      }
+    }
+  ],
+  "fallback": [
+    {
+      "request_id": "30af20114e834444b62ff7d5867090d1",
+      "at": "2026-12-22T17:16:46.046+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 0,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.47,
+      "turn_id": "a7e8260781e54ce8bb2560da288efcb4"
+    },
+    {
+      "request_id": "a7e8260781e54ce8bb2560da288efcb4",
+      "at": "2026-12-22T17:16:46.179+00:00",
+      "operation": "plan_start",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 135.5,
+      "engine": "openai",
+      "model_calls": 1,
+      "strategy": "agent",
+      "model": "local-qwen",
+      "model_ms": 121.28,
+      "prompt_tokens": 474,
+      "completion_tokens": 14,
+      "tool_calls": 0,
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "review": {
+        "text": "咖啡机，首选八巴，买不到就九巴，礼品卡付。",
+        "engine": "openai",
+        "proposal": {
+          "pressures": [
+            8,
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "pressures": [
+            8,
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "agreement",
+        "fields": [
+          {
+            "field": "pressures",
+            "label": "压力或咖啡机去留",
+            "fragment": "咖啡机，首选八巴，买不到就九巴，礼品卡付。",
+            "old": null,
+            "proposed": [
+              8,
+              9
+            ],
+            "observed": [
+              8,
+              9
+            ],
+            "final": [
+              8,
+              9
+            ]
+          },
+          {
+            "field": "payment",
+            "label": "付款方式",
+            "fragment": "礼品卡付",
+            "old": null,
+            "proposed": "gift_card",
+            "observed": "gift_card",
+            "final": "gift_card"
+          }
+        ],
+        "issues": [],
+        "accepted": true,
+        "provider_failed": false,
+        "version": 1
+      }
+    },
+    {
+      "request_id": "72ab18cb7e1e436881bd967f43ac8cc4",
+      "at": "2026-12-22T17:16:46.218+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.31,
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "decision_id": "0bce944be44f4a2da9e44318c15f0f72"
+    },
+    {
+      "request_id": "0bce944be44f4a2da9e44318c15f0f72",
+      "at": "2026-12-22T17:16:46.331+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 101.51,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "model_calls": 1,
+      "attempt": 1,
+      "allowed": [
+        "order",
+        "payment"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 188,
+      "completion_tokens": 6,
+      "model_ms": 99.7,
+      "step": {
+        "tool": "payment",
+        "arguments": {
+          "source": "gift_card"
+        },
+        "output": {
+          "status": "found",
+          "source": "gift_card",
+          "id": "gift_card_9368765",
+          "label": "礼品卡",
+          "balance_cents": 8500
+        },
+        "tool_ms": 0.01,
+        "request_id": "0bce944be44f4a2da9e44318c15f0f72",
+        "attempt": 1,
+        "model_ms": 99.7
+      },
+      "stop_reason": "found",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "17b96628458d4c3d8c8d44b8ec0abb75",
+      "at": "2026-12-22T17:16:46.343+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.61,
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "decision_id": "14f4342a35704db1baa18bf6642b2ec2"
+    },
+    {
+      "request_id": "14f4342a35704db1baa18bf6642b2ec2",
+      "at": "2026-12-22T17:16:46.459+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 103.62,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "model_calls": 1,
+      "attempt": 2,
+      "allowed": [
+        "order"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 197,
+      "completion_tokens": 6,
+      "model_ms": 101.87,
+      "step": {
+        "tool": "order",
+        "arguments": {
+          "order_id": "#W5838674"
+        },
+        "output": {
+          "status": "delivered",
+          "items": {
+            "coffee": "7441167885",
+            "laptop": "3478699712"
+          }
+        },
+        "tool_ms": 0.009,
+        "request_id": "14f4342a35704db1baa18bf6642b2ec2",
+        "attempt": 2,
+        "model_ms": 101.87
+      },
+      "stop_reason": "delivered",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "24a9ef607e4f4d0d96fabaf09885f33d",
+      "at": "2026-12-22T17:16:46.471+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.73,
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "decision_id": "794fb2190b3842d39305c37d4da25d4b"
+    },
+    {
+      "request_id": "794fb2190b3842d39305c37d4da25d4b",
+      "at": "2026-12-22T17:16:46.585+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 102.83,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "model_calls": 1,
+      "attempt": 3,
+      "allowed": [
+        "coffee"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 212,
+      "completion_tokens": 6,
+      "model_ms": 100.76,
+      "step": {
+        "tool": "coffee",
+        "arguments": {
+          "item_id": "7441167885",
+          "pressure": 8
+        },
+        "output": {
+          "status": "missing",
+          "reason": "保留容量和类型后，8 bar 均无可售咖啡机。请更换压力条件或移除此件。"
+        },
+        "tool_ms": 0.025,
+        "request_id": "794fb2190b3842d39305c37d4da25d4b",
+        "attempt": 3,
+        "model_ms": 100.76
+      },
+      "stop_reason": "missing",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "296b29f61c164dd085978b9be02437e2",
+      "at": "2026-12-22T17:16:46.599+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 3.4,
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "decision_id": "cbdec943eed74e1cbcdc824accefaf85"
+    },
+    {
+      "request_id": "cbdec943eed74e1cbcdc824accefaf85",
+      "at": "2026-12-22T17:16:46.678+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 68.56,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "model_calls": 1,
+      "attempt": 4,
+      "allowed": [
+        "coffee"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 214,
+      "completion_tokens": 6,
+      "model_ms": 66.61,
+      "step": {
+        "tool": "coffee",
+        "arguments": {
+          "item_id": "7441167885",
+          "pressure": 9
+        },
+        "output": {
+          "status": "found",
+          "name": "咖啡机",
+          "product_id": "4354588079",
+          "old_item_id": "7441167885",
+          "new_item_id": "3815173328",
+          "old_options": {
+            "pressure": "15 bar",
+            "capacity": "1.5L",
+            "type": "capsule"
+          },
+          "new_options": {
+            "pressure": "9 bar",
+            "capacity": "1.5L",
+            "type": "capsule"
+          },
+          "old_cents": 286637,
+          "new_cents": 290842,
+          "delta_cents": 4205,
+          "reason": "容量和类型不变，按偏好选 9 bar。"
+        },
+        "tool_ms": 0.047,
+        "request_id": "cbdec943eed74e1cbcdc824accefaf85",
+        "attempt": 4,
+        "model_ms": 66.61
+      },
+      "stop_reason": "found",
+      "plan_status": "running"
+    },
+    {
+      "request_id": "8a59361938c34cfa8645076542e7ea64",
+      "at": "2026-12-22T17:16:46.692+00:00",
+      "operation": "plan_claim",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 2.2,
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "decision_id": "0f1ce7f67a424bb1969dfc11d33007dd"
+    },
+    {
+      "request_id": "0f1ce7f67a424bb1969dfc11d33007dd",
+      "at": "2026-12-22T17:16:46.780+00:00",
+      "operation": "plan_step",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 76.84,
+      "engine": "openai",
+      "model": "local-qwen",
+      "run_id": "f609ca0dc96c491f82e550fdacf5f0e8",
+      "model_calls": 1,
+      "attempt": 5,
+      "allowed": [
+        "quote"
+      ],
+      "tool_calls": 1,
+      "prompt_tokens": 265,
+      "completion_tokens": 6,
+      "model_ms": 74.73,
+      "step": {
+        "tool": "quote",
+        "arguments": {
+          "selected": [
+            "3815173328"
+          ],
+          "payment_method_id": "gift_card_9368765",
+          "amount_cents": 4205
+        },
+        "output": {
+          "status": "ready",
+          "preview": {
+            "version": 1,
+            "order_id": "#W5838674",
+            "lines": [
+              {
+                "name": "咖啡机",
+                "product_id": "4354588079",
+                "old_item_id": "7441167885",
+                "new_item_id": "3815173328",
+                "old_options": {
+                  "pressure": "15 bar",
+                  "capacity": "1.5L",
+                  "type": "capsule"
+                },
+                "new_options": {
+                  "pressure": "9 bar",
+                  "capacity": "1.5L",
+                  "type": "capsule"
+                },
+                "old_cents": 286637,
+                "new_cents": 290842,
+                "delta_cents": 4205,
+                "reason": "容量和类型不变，8 bar 无匹配，按偏好选 9 bar。"
+              }
+            ],
+            "total_cents": 4205,
+            "payment_method_id": "gift_card_9368765",
+            "payment_label": "礼品卡",
+            "issues": [],
+            "can_confirm": true
+          }
+        },
+        "tool_ms": 0.057,
+        "request_id": "0f1ce7f67a424bb1969dfc11d33007dd",
+        "attempt": 5,
+        "model_ms": 74.73
+      },
+      "stop_reason": "ready",
+      "plan_status": "awaiting_confirmation"
+    }
+  ],
+  "pause": [
+    {
+      "request_id": "dc13df8bba374bfc90b20ca8101b7105",
+      "at": "2026-12-22T17:16:48.198+00:00",
+      "operation": "interpret",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.64,
+      "turn_id": "6ae9bae9f0f34ebf8872852135d53fef"
+    },
+    {
+      "request_id": "6ae9bae9f0f34ebf8872852135d53fef",
+      "at": "2026-12-22T17:16:48.291+00:00",
+      "operation": "plan_start",
+      "outcome": "ok",
+      "version": 2,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 94.22,
+      "engine": "openai",
+      "model_calls": null,
+      "strategy": "agent",
+      "model": "local-qwen",
+      "model_ms": 80.34,
+      "error": "provider_error",
+      "review": {
+        "text": "两件加起来最多补40美元，超过就先别办。",
+        "engine": "openai",
+        "proposal": {
+          "action": "clarify",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "action": "clarify",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "blocked",
+        "fields": [
+          {
+            "field": "budget",
+            "label": "预算",
+            "fragment": "两件加起来最多补40美元",
+            "old": null,
+            "proposed": null,
+            "observed": "两件加起来最多补40美元，超过就先别办。",
+            "final": null
+          },
+          {
+            "field": "action",
+            "label": "操作",
+            "fragment": "两件加起来最多补40美元，超过就先别办",
+            "old": null,
+            "proposed": null,
+            "observed": "两件加起来最多补40美元，超过就先别办。",
+            "final": null
+          }
+        ],
+        "issues": [
+          {
+            "id": "d933375dfd7447b9980941a1fcd51e56",
+            "field": "budget",
+            "label": "预算",
+            "text": "两件加起来最多补40美元，超过就先别办。",
+            "reason": "预算条件超出可自动核对的范围，未更改商品或卡种。"
+          },
+          {
+            "id": "ddd0ad4966804877b5e520bb6f6513f7",
+            "field": "action",
+            "label": "操作",
+            "text": "两件加起来最多补40美元，超过就先别办。",
+            "reason": "操作条件超出可自动核对的范围，未更改商品或卡种。"
+          }
+        ],
+        "accepted": false,
+        "provider_failed": true,
+        "version": 2
+      }
+    }
+  ]
+}

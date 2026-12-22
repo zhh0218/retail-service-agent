@@ -1,0 +1,35 @@
+# Requires compose.pilot.yaml. The model has no published port or external network.
+services:
+  retail:
+    environment:
+      RETAIL_PILOT_MODEL: llama
+    depends_on:
+      llama:
+        condition: service_started
+  llama:
+    image: "${PILOT_LLAMA_IMAGE:-ghcr.io/ggml-org/llama.cpp:server}"
+    command: ["-m", "/models/qwen.gguf", "--host", "0.0.0.0", "--port", "8080", "--alias", "local-qwen", "--reasoning", "off", "--jinja", "-c", "8192", "-np", "1", "-ngl", "0", "--seed", "42", "--no-ui"]
+    user: "10001:10001"
+    networks: [pilot]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    cpus: 4
+    mem_limit: 5g
+    tmpfs:
+      - /tmp:size=64m,noexec,nosuid,nodev
+    environment:
+      HOME: /tmp
+    volumes:
+      - type: bind
+        source: "${PILOT_GGUF:?set PILOT_GGUF to the verified local weight file}"
+        target: /models/qwen.gguf
+        read_only: true
+        bind:
+          create_host_path: false
+    logging:
+      options:
+        max-size: 10m
+        max-file: "3"

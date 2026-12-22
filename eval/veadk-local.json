@@ -4,7 +4,7 @@
   "litellm": "1.83.14",
   "rows": [
     {
-      "request_id": "ed71c30f76474dacaa1be49d0b005030",
+      "request_id": "c53835c4ad61425d92abcc65355c83ff",
       "text": "笔记本换最便宜的i7或更高",
       "preferences": {},
       "expected": {
@@ -22,17 +22,17 @@
           "focus": null
         },
         "usage": {
-          "model_calls": 2,
+          "model_calls": 1,
           "tool_calls": 1,
-          "prompt_tokens": 1550,
-          "completion_tokens": 24
+          "prompt_tokens": 819,
+          "completion_tokens": 28
         }
       },
-      "elapsed_ms": 3987.01,
+      "elapsed_ms": 8967.98,
       "passed": true
     },
     {
-      "request_id": "dc9cfa2a016e46c2ab9fbda10f1b82a0",
+      "request_id": "f03532deee5d4d0facdc7b50316eacff",
       "text": "咖啡机找8 bar，没有就看9、7，用礼品卡",
       "preferences": {},
       "expected": {
@@ -59,17 +59,17 @@
           "focus": null
         },
         "usage": {
-          "model_calls": 2,
+          "model_calls": 1,
           "tool_calls": 1,
-          "prompt_tokens": 1577,
-          "completion_tokens": 37
+          "prompt_tokens": 826,
+          "completion_tokens": 35
         }
       },
-      "elapsed_ms": 319.69,
+      "elapsed_ms": 378.67,
       "passed": true
     },
     {
-      "request_id": "fa5d76fcf58a40db8b5c2aefb58476d3",
+      "request_id": "3de6043ac75d4b55bcfb8e44047cea30",
       "text": "电脑先不换了",
       "preferences": {
         "pressures": [
@@ -95,17 +95,17 @@
           "focus": null
         },
         "usage": {
-          "model_calls": 2,
+          "model_calls": 1,
           "tool_calls": 1,
-          "prompt_tokens": 1594,
-          "completion_tokens": 24
+          "prompt_tokens": 814,
+          "completion_tokens": 22
         }
       },
-      "elapsed_ms": 229.67,
+      "elapsed_ms": 263.26,
       "passed": true
     },
     {
-      "request_id": "aaba8eb8f0304f7a955624210427c825",
+      "request_id": "2a1d61fb6d604810abf673906f82cea9",
       "text": "我先不换咖啡机，电脑照旧换便宜的i7",
       "preferences": {
         "pressures": [
@@ -123,11 +123,11 @@
       "result": {
         "detail": "模型或工具未返回唯一有效的偏好变更"
       },
-      "elapsed_ms": 354.66,
+      "elapsed_ms": 348.67,
       "passed": false
     },
     {
-      "request_id": "5fa81484658f432ca3d2a23e965aa17f",
+      "request_id": "d3604b3e8cb2434ba72cdccfc8207f9a",
       "text": "还想把笔记本换成最便宜的i7或以上",
       "preferences": {
         "pressures": [
@@ -152,17 +152,17 @@
           "focus": null
         },
         "usage": {
-          "model_calls": 2,
+          "model_calls": 1,
           "tool_calls": 1,
-          "prompt_tokens": 1598,
-          "completion_tokens": 24
+          "prompt_tokens": 821,
+          "completion_tokens": 22
         }
       },
-      "elapsed_ms": 254.2,
+      "elapsed_ms": 227.95,
       "passed": true
     },
     {
-      "request_id": "0c95ccf3909f4cdca6959ba8a68c6f11",
+      "request_id": "eaf9e131de8847d9a47eb0dc6c7c9976",
       "text": "把电脑从清单中去掉，其他都留着",
       "preferences": {
         "pressures": [
@@ -188,17 +188,17 @@
           "focus": null
         },
         "usage": {
-          "model_calls": 2,
+          "model_calls": 1,
           "tool_calls": 1,
-          "prompt_tokens": 1608,
-          "completion_tokens": 24
+          "prompt_tokens": 821,
+          "completion_tokens": 28
         }
       },
-      "elapsed_ms": 327.26,
+      "elapsed_ms": 291.41,
       "passed": true
     },
     {
-      "request_id": "4084e0cb737f4a3cb07f751712a2a63e",
+      "request_id": "42c3ad25a9b041129774e429c96efdad",
       "text": "付款改刷信用卡吧",
       "preferences": {
         "min_cpu": 7,
@@ -219,13 +219,13 @@
           "focus": null
         },
         "usage": {
-          "model_calls": 2,
+          "model_calls": 1,
           "tool_calls": 1,
-          "prompt_tokens": 1578,
-          "completion_tokens": 21
+          "prompt_tokens": 815,
+          "completion_tokens": 22
         }
       },
-      "elapsed_ms": 291.43,
+      "elapsed_ms": 268.93,
       "passed": true
     }
   ]

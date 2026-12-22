@@ -1,0 +1,139 @@
+{
+  "ok": [
+    {
+      "request_id": "65e0be530b774d27a4d5734b649066f2",
+      "at": "2026-12-22T17:16:19.523+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 1,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 6.51,
+      "engine": "rules",
+      "model_calls": 0,
+      "strategy": "fixed",
+      "review": {
+        "text": "想换一台9 bar的咖啡机，差价走礼品卡。",
+        "engine": "rules",
+        "proposal": {
+          "pressures": [
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "pressures": [
+            9
+          ],
+          "payment": "gift_card",
+          "action": "edit",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "rules",
+        "fields": [
+          {
+            "field": "pressures",
+            "label": "压力或咖啡机去留",
+            "fragment": "想换一台9 bar的咖啡机，差价走礼品卡。",
+            "old": null,
+            "proposed": [
+              9
+            ],
+            "observed": [
+              9
+            ],
+            "final": [
+              9
+            ]
+          },
+          {
+            "field": "payment",
+            "label": "付款方式",
+            "fragment": "差价走礼品卡",
+            "old": null,
+            "proposed": "gift_card",
+            "observed": "gift_card",
+            "final": "gift_card"
+          }
+        ],
+        "issues": [],
+        "accepted": true,
+        "provider_failed": false,
+        "version": 1
+      }
+    }
+  ],
+  "pause": [
+    {
+      "request_id": "0d31e1b5d80b441ca3a38cb3e5b8691a",
+      "at": "2026-12-22T17:16:20.251+00:00",
+      "operation": "message",
+      "outcome": "ok",
+      "version": 2,
+      "writes": 0,
+      "retry": false,
+      "elapsed_ms": 1.58,
+      "engine": "rules",
+      "model_calls": 0,
+      "strategy": "fixed",
+      "review": {
+        "text": "两件加起来最多补40美元，超过就先别办。",
+        "engine": "rules",
+        "proposal": {
+          "action": "clarify",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "extracted": {
+          "action": "clarify",
+          "remove_coffee": false,
+          "remove_laptop": false
+        },
+        "basis": "blocked",
+        "fields": [
+          {
+            "field": "budget",
+            "label": "预算",
+            "fragment": "两件加起来最多补40美元",
+            "old": null,
+            "proposed": null,
+            "observed": "两件加起来最多补40美元，超过就先别办。",
+            "final": null
+          },
+          {
+            "field": "action",
+            "label": "操作",
+            "fragment": "两件加起来最多补40美元，超过就先别办",
+            "old": null,
+            "proposed": null,
+            "observed": "两件加起来最多补40美元，超过就先别办。",
+            "final": null
+          }
+        ],
+        "issues": [
+          {
+            "id": "f1f0775a6a914308aeb5af531447c2ea",
+            "field": "budget",
+            "label": "预算",
+            "text": "两件加起来最多补40美元，超过就先别办。",
+            "reason": "预算条件超出可自动核对的范围，未更改商品或卡种。"
+          },
+          {
+            "id": "35d884237d1d4e27b01e4263570fe191",
+            "field": "action",
+            "label": "操作",
+            "text": "两件加起来最多补40美元，超过就先别办。",
+            "reason": "操作条件超出可自动核对的范围，未更改商品或卡种。"
+          }
+        ],
+        "accepted": false,
+        "provider_failed": false,
+        "version": 2
+      }
+    }
+  ]
+}
