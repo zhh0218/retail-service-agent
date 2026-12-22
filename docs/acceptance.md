@@ -4,7 +4,7 @@
 
 ## 当前版本的本地复验
 
-完整模型结果见[分组实验与失败记录](experiments.md)。本轮在 Windows、Python 3.12、本机 llama.cpp 和隔离的 VeADK、τ² 环境复跑。浏览器使用独立无头 Edge 上下文。GitHub Actions 的新工作流需由发布者推送后运行，本文记录本地结果。
+完整模型结果见[分组实验与失败记录](experiments.md)。本轮在 Windows、Python 3.12、本机 llama.cpp 和隔离的 VeADK、τ² 环境复跑。浏览器使用独立无头 Edge 上下文。[Linux 持续集成记录](https://github.com/zhh0218/retail-service-agent/actions/runs/51124854417)覆盖离线测试、浏览器回归和容器启动。模型实验在本机单独完成。
 
 |检查|实测|
 |---|---|
@@ -19,7 +19,7 @@
 
 ### 重跑命令
 
-以下命令在仓库根目录运行。主环境已安装 `requirements-dev.txt`。无本机模型时可跳过最后两条。浏览器脚本仅为测试所需，不影响前端启动。Windows 默认使用已安装在标准路径的 Edge，也可用环境变量 `BROWSER_EXE` 指定浏览器可执行路径。Linux CI 使用 Playwright 对应的 Chromium。
+以下命令在仓库根目录运行。主环境已安装 `requirements-dev.txt`。无本机模型时可跳过最后两条。浏览器脚本仅为测试所需，不影响前端启动。Windows 默认使用标准路径的 Edge。Linux 持续集成通过 `BROWSER_EXE` 指定运行器预装的 Google Chrome，Playwright 负责驱动浏览器。
 
 ```powershell
 .\.venv\Scripts\python -m pytest
