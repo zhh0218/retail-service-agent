@@ -11,7 +11,7 @@ from eval.acceptance_http import ROOT, start
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--local", action="store_true")
-    parser.add_argument("--port", type=int, default=18111)
+    parser.add_argument("--port", type=int, default=0, help="API port (default: auto-select)")
     args = parser.parse_args()
     config = {}
     if args.local:

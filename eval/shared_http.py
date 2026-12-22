@@ -22,7 +22,8 @@ def session(base, scope="shared"):
 
 def run():
     with TemporaryDirectory() as directory:
-        with start(directory, 18111) as a, start(directory, 18112) as b:
+        with start(directory) as a, start(directory) as b:
+            assert a != b
             x, y = session(a), session(b)
             assert x != y
             original = request(
